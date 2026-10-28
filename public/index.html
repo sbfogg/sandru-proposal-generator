@@ -1060,7 +1060,7 @@
                 <input
                   type="checkbox"
                   id="bf-bmx-3"
-                  data-label="ButterflyMX Two-Door Controller" data-scope="Install {qty} ButterflyMX Two-Door Controller for this system deployment that are to be provided by the customer"
+                  data-label="ButterflyMX Two-Door Controller" data-scope="Install {qty} ButterflyMX Two-Door Controller{s} for this system deployment that {is} to be provided by the customer"
                 /><input
                   type="number"
                   class="cb-qty"
@@ -1075,7 +1075,7 @@
                 <input
                   type="checkbox"
                   id="bf-bmx-4"
-                  data-label="ButterflyMX Standard Card Reader" data-scope="Install {qty} ButterflyMX Standard Card Reader for this system deployment that are to be provided by the customer"
+                  data-label="ButterflyMX Standard Card Reader" data-scope="Install {qty} ButterflyMX Standard Card Reader{s} for this system deployment that {is} to be provided by the customer"
                 /><input
                   type="number"
                   class="cb-qty"
@@ -1090,7 +1090,7 @@
                 <input
                   type="checkbox"
                   id="bf-bmx-5"
-                  data-label="ButterflyMX Vehicle Reader w/ Bracket" data-scope="Install {qty} ButterflyMX Vehicle Reader w/ Bracket for this system deployment that is to be provided by the customer"
+                  data-label="ButterflyMX Vehicle Reader w/ Bracket" data-scope="Install {qty} ButterflyMX Vehicle Reader{s} w/ Bracket for this system deployment that {is} to be provided by the customer"
                 /><input
                   type="number"
                   class="cb-qty"
@@ -1133,7 +1133,7 @@
                 <input
                   type="checkbox"
                   id="bf-bmx-8"
-                  data-label="ButterflyMX Elevator Controller" data-scope="Install {qty} ButterflyMX Elevator Controller for this deployment that are to be provided by the customer"
+                  data-label="ButterflyMX Elevator Controller" data-scope="Install {qty} ButterflyMX Elevator Controller{s} for this system deployment that {is} to be provided by the customer"
                 /><input
                   type="number"
                   class="cb-qty"
@@ -1145,12 +1145,12 @@
                 >
               </div>
             <div class="cb-row">
-                <input type="checkbox" id="bf-bmx-9" data-label="ButterflyMX Mullion Card Reader" data-scope="Install {qty} ButterflyMX Mullion Card Reader for this system deployment that are to be provided by the customer" />
+                <input type="checkbox" id="bf-bmx-9" data-label="ButterflyMX Mullion Card Reader" data-scope="Install {qty} ButterflyMX Mullion Card Reader{s} for this system deployment that {is} to be provided by the customer" />
                 <input type="number" class="cb-qty" value="1" min="1" disabled />
                 <label class="cb-label" for="bf-bmx-9">ButterflyMX Mullion Card Reader</label>
               </div>
               <div class="cb-row">
-                <input type="checkbox" id="bf-bmx-10" data-label="ButterflyMX Weigand-to-OSDP Converter" data-scope="Install {qty} ButterflyMX Weigand-to-OSDP Converter for this system deployment that are to be provided by the customer" />
+                <input type="checkbox" id="bf-bmx-10" data-label="ButterflyMX Weigand-to-OSDP Converter" data-scope="Install {qty} ButterflyMX Weigand-to-OSDP Converter{s} for this system deployment that {is} to be provided by the customer" />
                 <input type="number" class="cb-qty" value="1" min="1" disabled />
                 <label class="cb-label" for="bf-bmx-10">ButterflyMX Weigand-to-OSDP Converter</label>
               </div>
@@ -4110,8 +4110,8 @@ STRUCTURE:
      *** No new cabling is included in this proposal
    - PARTIAL cabling reuse (mixed/conduit cabling, e.g. reusing existing runs but adding new cabling for new cameras): change the lead line to "* *Sandru Technologies will reuse the existing cabling for the majority of this system deployment*" (or "...for a portion of this system installation"), keep the same change-order sub-bullet, and change the third sub-bullet to name what the new cabling covers — "*** The only new cabling that's being provided is for the [N] new [doors/cameras] being added to the system", or for camera replacements "*** New cabling will only be run for cameras being installed in brand new locations (not existing cameras being replaced with new units)". Use the actual count from the job data.
    - GENERAL REUSE PATTERN — reuse is not limited to cabling. Whenever the job data says an existing component is being kept (NVR, PoE switch, pedestal, fiber optic, vehicle readers, power supplies, door strikes, elevator setup, etc.), write it as a lead bullet plus a change-order sub-bullet using this shape: "* *Sandru Technologies will reuse the existing [component] for this system [installation/deployment]*" / "** If the existing [component] is faulty and won't work, or [a new one is / additional units are] needed, a change-order will be issued with additional charges (pending customer approval)". Recap the same item in Notes with "As stated above, ..." prefixed.
-   - Close with "* Test all hardware and the entire system for functionality to ensure proper operation." When new cabling is run, include "* Terminate, test, and label all new cabling as required" immediately before that test line.
-   - CUSTOMER TRAINING: end the Scope with a training bullet on essentially every job that installs or expands something the customer will operate — cameras, Doorking, Brivo, door hardware, astragals, gates. ButterflyMX jobs get NO training bullet in Scope; their training is covered by the vendor-training bullet in Notes. Phrase it "* Customer training on their [new / newly installed / newly expanded / newly upgraded] [system]", matching the job: "their new camera system", "their newly installed camera system", "their newly expanded Doorking access control system", "their newly installed Brivo access control system", "their newly installed door hardware", "their newly upgraded doors", "their new gate setup". OMIT the training bullet only for: camera-system takeovers with no new cameras, materials-only proposals (no labor), and pure survey/consulting jobs.
+   - Close with "* Test all hardware and the entire system for functionality to ensure proper operation" (no trailing period). When new cabling is run, include "* Terminate, test, and label all new cabling as required" immediately before that test line.
+   - CUSTOMER TRAINING: end the Scope with a training bullet on essentially every job that installs or expands something the customer will operate — cameras, Doorking, Brivo, door hardware, astragals, gates. ButterflyMX jobs get NO training bullet in Scope; their training is covered by the vendor-training bullet in Notes. The Labor section still lists "* Customer Training" on ButterflyMX jobs, like every other job. Phrase it "* Customer training on their [new / newly installed / newly expanded / newly upgraded] [system]", matching the job: "their new camera system", "their newly installed camera system", "their newly expanded Doorking access control system", "their newly installed Brivo access control system", "their newly installed door hardware", "their newly upgraded doors", "their new gate setup". OMIT the training bullet only for: camera-system takeovers with no new cameras, materials-only proposals (no labor), and pure survey/consulting jobs.
 3a. VENDOR-SUPPLIED (CUSTOMER-PURCHASED) HARDWARE — applies whenever the job data marks vendor hardware as customer-provided / vendor-direct (most ButterflyMX jobs):
    - Scope wording changes from "Provide and install..." to "Install...": "* Install [qty] [ButterflyMX item] for this system deployment that are to be provided by the customer". Use "that is to be provided by the customer" for a single unit. Sandru-supplied items in the same proposal keep the normal "Provide and install ... ; configure as required" phrasing.
    - Add these Notes bullets: "* *All Butterfly hardware and equipment is to be purchased by the customer directly from Butterfly*" / "** All of this hardware needs to be on site and ready prior to Sandru's arrival on site"; and "* The only materials that Sandru Technologies will be providing for this installation are mentioned in the \"Materials\" list below" (this lead is PLAIN, not bold) / "** Any additional materials needed that aren't provided by the customer will require a change-order with additional charges (pending customer approval)".
@@ -4145,7 +4145,7 @@ STRUCTURE:
    - Database readiness: "* *Before any installation begins, the database for this new system needs to be built and ready for configuration*" / "** This is not Sandru's responsibility; this is done by on-site staff and [Vendor] Support directly".
    - Credentials: "* *Before any installation begins, the new credentials (ex: windshield tags, fobs, etc.) will need to be assigned and distributed to tenants and staff on site*" / "** This is not Sandru's responsibility; this is to be done by on-site staff and [Vendor] Support directly".
    - Internet: "* *At the time of installation, the customer must provide hard-wired internet on-site for this [Vendor] system/installation*".
-   - Vendor training: "* *Any system training is to be provided by [Vendor] and their support team*".
+   - Vendor training: "* *Any system training is to be provided by [Vendor] and their support team*". For ButterflyMX, write the vendor as "Butterfly" in the database, credentials, internet and training bullets above ("Butterfly Support", "this Butterfly system/installation", "Butterfly and their support team"), never "ButterflyMX Support".
    - MODULAR / EXTENSIBILITY (access-control systems that can grow - LiftMaster and Doorking; NOT ButterflyMX, where recent proposals never include it): "* *This system is modular, and can be extended to other doors as needed--for example:*" with nested examples drawn from the job when known, otherwise the standard set: "** Smart Locks for Unit Doors", "** Common Area Doors", "** Garage Doors, etc., etc.". Include it when the job data suggests further expansion is possible; omit it on one-off repairs and materials-only proposals.
    - SCOPE LIMIT (include on small/one-off jobs — door hardware, single-door expansions, software setups): "* *This proposal only covers the above-mentioned Scope of Work and the material list below*" / "** Anything outside of that will require a change-order with additional charges (pending customer approval)". For labor-driven jobs use the variant "* *The labor hours in this proposal only cover what's discussed in the above Scope of Work*" / "** Anything outside of that scope will require additional labor hours, and will be run as a change-order with additional charges (pending customer approval)".
    - DISCOUNT CONTINGENCY (whenever the job data shows a discount applied to materials or labor): "* *Some discounts have been applied to both the materials and labor in this proposal*" / "** These discounts are contingent on [what they depend on - e.g. the number of cameras installed and the monitoring service]" / "*** If the customer wishes to move forward with less [cameras/monitored cameras/scope], then the pricing/discounts will need to be adjusted".
@@ -5298,6 +5298,8 @@ ${phone} | ${email} | https://www.sandrumonitoring.com/`;
               cb.dataset.scope
                 .replace("{qty}", numWord(qty))
                 .replace("{es}", qty === 1 ? "" : "es")
+                .replace("{s}", qty === 1 ? "" : "s")
+                .replace("{is}", qty === 1 ? "is" : "are")
                 .replace("{nvr}", cb.dataset.label || ""),
             );
           });
