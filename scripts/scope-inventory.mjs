@@ -30,6 +30,9 @@ const ALREADY_FIXED = [
   /Power Supply for Door Strike; configure/,
 ];
 
+// Git on Windows checks files out with CRLF line endings; the patterns below expect LF.
+const lf = (html) => html.replace(/\r\n/g, '\n');
+
 const decode = (s) =>
   s.replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
 
@@ -39,6 +42,7 @@ const attr = (tag, name) => {
 };
 
 export function parseScopeInputs(html) {
+  html = lf(html);
   const rows = [];
   for (const m of html.matchAll(/<input\b[^>]*>/gs)) {
     const tag = m[0];
@@ -54,6 +58,7 @@ export function parseScopeInputs(html) {
 // Builds a renderer from the page's own number helpers and the replace chain in scopeLinesFor,
 // so the output matches what the generator really produces.
 export function loadRenderer(html) {
+  html = lf(html);
   const start = html.indexOf('const NUMS = [');
   const end = html.indexOf('function fmt(n)');
   if (start < 0 || end < 0) throw new Error('Could not find the number helpers in the page');
@@ -92,6 +97,7 @@ export function flagsFor(row, one, three) {
 }
 
 export function buildInventory(html) {
+  html = lf(html);
   const render = loadRenderer(html);
   return parseScopeInputs(html).map((row) => {
     const qty1 = render(row.scope, row.label, 1);

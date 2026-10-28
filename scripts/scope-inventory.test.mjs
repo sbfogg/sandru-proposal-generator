@@ -56,3 +56,12 @@ test('flags a hard-coded is/are and a repeated phrase', () => {
   const dup = { label: 'Power Supply for Door Strike', scope: 'Provide and install {qty} Power Supply for Door Strike for the door strike' };
   assert.ok(flagsFor(dup, 'Provide and install one (1) Power Supply for Door Strike for the door strike', 'x').some((f) => f.startsWith('repeated phrase')));
 });
+
+test('gives the same inventory when the page has Windows (CRLF) line endings', () => {
+  const crlf = page.replace(/\r?\n/g, '\r\n');
+  assert.ok(crlf.includes('\r\n'));
+  const lfRows = buildInventory(page);
+  const crlfRows = buildInventory(crlf);
+  assert.equal(crlfRows.length, 80);
+  assert.deepEqual(crlfRows.map((r) => r.qty3), lfRows.map((r) => r.qty3));
+});
