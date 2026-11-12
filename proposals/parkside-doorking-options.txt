@@ -23,10 +23,6 @@ Parkside
 * *At the time of installation, the customer must provide hard-wired internet on-site for this Doorking system*
 ** This will need to be located/available in the existing Telco Room where the cabling for the existing Doorking system is located
 *** If there's no internet in this Telco Room, we can run internet to this room to connect everything, but this would require a change-order with additional charges (pending customer approval)
-* *Before any installation begins, the Master Code for the existing Doorking system will need to be provided to Sandru Technologies*
-** This is required to register the new VoIP adapter with Doorking's VoIP server
-* *There will be additional subscription fees associated with this Doorking VoIP service*
-** Those fees would need to be paid directly to Doorking
 * *Once the new VoIP connection has been tested and is working, the existing landline can be cancelled*
 ** This is not Sandru's responsibility; this is to be done by on-site staff directly
 * *This proposal only covers the above-mentioned Scope of Work and the material list below*
