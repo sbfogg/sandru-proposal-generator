@@ -2,7 +2,7 @@
 OPTION 1 — VoIP + TCP/IP (paste as its own Quotient option)
 =====================================================================
 
-*Doorking VoIP Upgrade for Parkside*
+Doorking VoIP Upgrade for Parkside
 
 *Job Site*
 Parkside
@@ -48,7 +48,7 @@ Total Labor: $[Y.YY]
 OPTION 2 — Cellular (paste as its own Quotient option)
 =====================================================================
 
-*Doorking Cellular Upgrade for Parkside*
+Doorking Cellular Upgrade for Parkside
 
 *Job Site*
 Parkside
