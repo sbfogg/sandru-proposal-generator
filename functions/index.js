@@ -156,7 +156,7 @@ exports.extractProposalData = onRequest(
         properties: {
           proposalType: {
             type: "string",
-            enum: ["butterfly", "camera", "doorking", "doorhardware", "astragal", "wifi", "accessexpansion", "liftmaster", "email"]
+            enum: ["butterfly", "camera", "doorking", "doorhardware", "astragal", "wifi", "accessexpansion", "liftmaster", "custom", "email"]
           },
           fields: {
             type: "array",

@@ -753,6 +753,9 @@
         <button class="type-btn" onclick="switchType('liftmaster')">
           🛗 LiftMaster / myQ
         </button>
+        <button class="type-btn" onclick="switchType('custom')">
+          ✏️ Custom / One-Off
+        </button>
         <button class="type-btn" onclick="switchType('email')">
           ✉️ Monitoring Email
         </button>
@@ -995,6 +998,56 @@
           </div>
 
           <div class="card">
+            <div class="card-title">Site, delivery & service</div>
+            <div class="grid2">
+              <div class="field">
+                <label class="field-label">ButterflyMX hardware delivery</label>
+                <select id="bf-delivery">
+                  <option value="site">On site before Sandru arrives</option>
+                  <option value="sandru">Ships to Sandru's office</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label">Internet</label>
+                <select id="bf-internet">
+                  <option value="customer">Customer provides hard-wired internet</option>
+                  <option value="tmobile">Sandru-resold T-Mobile 5G</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label class="field-label">T-Mobile 5G rate ($/month)</label
+                ><input type="number" id="bf-5g-rate" value="75" min="0" />
+              </div>
+              <div class="field">
+                <label class="field-label">T-Mobile signal checked on site?</label>
+                <select id="bf-5g-signal">
+                  <option value="yes">Yes — strong</option>
+                  <option value="no">Not checked</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label class="field-label">Unit doors getting smart deadbolts</label
+                ><input type="number" id="bf-locks" value="" min="0" placeholder="e.g. 22" />
+              </div>
+              <div class="field">
+                <label class="field-label">Smart lock model (if known)</label
+                ><input type="text" id="bf-lock-model" placeholder="e.g. dormakaba EVO LZ" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Existing equipment staying and being integrated (optional)</label
+              ><input type="text" id="bf-thirdparty" placeholder="e.g. Amazon/Ring equipment" />
+            </div>
+            <div class="cb-list">
+              <div class="cb-row"><input type="checkbox" id="bf-sitewalk" /><label class="cb-label" for="bf-sitewalk">Prepared without a site walk</label></div>
+            </div>
+          </div>
+
+          <div class="card">
             <div class="card-title">ButterflyMX hardware</div>
             <div class="field">
               <label class="field-label"
@@ -1153,6 +1206,11 @@
                 <input type="checkbox" id="bf-bmx-10" data-label="ButterflyMX Weigand-to-OSDP Converter" data-scope="Install {qty} ButterflyMX Weigand-to-OSDP Converter{s} for this system deployment that {is} to be provided by the customer" />
                 <input type="number" class="cb-qty" value="1" min="1" disabled />
                 <label class="cb-label" for="bf-bmx-10">ButterflyMX Weigand-to-OSDP Converter</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="bf-bmx-11" data-label="ButterflyMX LPR Camera" data-scope="Install {qty} ButterflyMX LPR Camera{s} for this system deployment that {is} to be provided by the customer" />
+                <input type="number" class="cb-qty" value="1" min="1" disabled />
+                <label class="cb-label" for="bf-bmx-11">ButterflyMX LPR Camera</label>
               </div>
             </div>
             <div id="bf-bmx-custom"></div>
@@ -1315,6 +1373,11 @@
                 <input type="checkbox" id="bf-mat-10" data-label="54&quot; Stainless Steel Pedestal" />
                 <input type="number" class="cb-qty" value="1" min="1" disabled />
                 <label class="cb-label" for="bf-mat-10">54&quot; Stainless Steel Pedestal</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="bf-mat-12" data-label="ADA Door Operator" data-scope="Provide and install {qty} ADA Door Operator{s} for this system deployment; configure as required" />
+                <input type="number" class="cb-qty" value="1" min="1" disabled />
+                <label class="cb-label" for="bf-mat-12">ADA Door Operator</label>
               </div>
               <div class="cb-row">
                 <input type="checkbox" id="bf-mat-11" data-label="Wire Adapter Kit" data-scope="Provide and install {qty} Wire Adapter Kit for this system deployment; configure as required" />
@@ -1576,19 +1639,48 @@
           </div>
 
           <div class="card">
+            <div class="card-title">Hardware supply & extras</div>
+            <div class="grid2">
+              <div class="field">
+                <label class="field-label">Who supplies the cameras/recorder?</label>
+                <select id="cam-supply">
+                  <option value="sandru">Sandru (8MP Active Deterrence by default)</option>
+                  <option value="customer">Customer (labor only)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label">Customer's brand (if customer supplies)</label
+                ><input type="text" id="cam-cust-brand" placeholder="e.g. Reolink" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Customer-supplied hardware (if customer supplies)</label
+              ><textarea
+                id="cam-cust-items"
+                placeholder="e.g. 1 Reolink 16-Channel PoE NVR; 8 Reolink PoE Cameras (3 outdoor)"
+              ></textarea>
+            </div>
+            <div class="cb-list">
+              <div class="cb-row"><input type="checkbox" id="cam-sitewalk" /><label class="cb-label" for="cam-sitewalk">Prepared without a site walk</label></div>
+              <div class="cb-row"><input type="checkbox" id="cam-included" /><label class="cb-label" for="cam-included">Add note: mounting, aiming, recorder &amp; app setup included</label></div>
+              <div class="cb-row"><input type="checkbox" id="cam-outdoor" /><label class="cb-label" for="cam-outdoor">Some cameras are outdoors (outdoor-rated cable runs)</label></div>
+            </div>
+          </div>
+
+          <div class="card">
             <div class="card-title">Camera hardware</div>
             <div class="cb-list">
               <div class="cb-row">
                 <input
                   type="checkbox"
                   id="cam-hw-0"
+                  checked
                   data-label="8MP Active Deterrence Cameras" data-scope="Provide and install {qty} 8MP Active Deterrence Cameras for this system deployment"
                 /><input
                   type="number"
                   class="cb-qty"
                   value="1"
                   min="1"
-                  disabled
                 /><label class="cb-label" for="cam-hw-0"
                   >8MP Active Deterrence Cameras</label
                 >
@@ -2075,6 +2167,7 @@
                   Moving from IM Server to local setup
                 </option>
                 <option value="tcpip">Adding TCP-IP connectivity</option>
+                <option value="phone-line">Replacing the landline (VoIP or cellular)</option>
               </select>
             </div>
             <div class="field">
@@ -2217,6 +2310,18 @@
                 <input type="checkbox" id="dk-hw-11" data-label="Ceiling Access Hatches" data-scope="Provide and install {qty} Ceiling Access Hatch{es} for this system deployment" />
                 <input type="number" class="cb-qty" value="1" min="1" disabled />
                 <label class="cb-label" for="dk-hw-11">Ceiling Access Hatches</label>
+              </div>
+            </div>
+            <div class="cb-list">
+              <div class="cb-row">
+                <input type="checkbox" id="dk-hw-12" data-label="Doorking 1815-578 VoIP Adapter Kit" data-scope="Provide and install {qty} Doorking 1815-578 VoIP Adapter Kit for this system upgrade; configure as required" />
+                <input type="number" class="cb-qty" value="1" min="1" disabled />
+                <label class="cb-label" for="dk-hw-12">Doorking 1815-578 VoIP Adapter Kit</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="dk-hw-13" data-label="Doorking 1800-080 Cellular Voice &amp; Data Control Box" data-scope="Provide and install {qty} Doorking 1800-080 Cellular Voice &amp; Data Control Box for this system upgrade; configure as required" />
+                <input type="number" class="cb-qty" value="1" min="1" disabled />
+                <label class="cb-label" for="dk-hw-13">Doorking 1800-080 Cellular Voice &amp; Data (1830 Series, firmware 6.3+)</label>
               </div>
             </div>
             <div id="dk-hw-custom"></div>
@@ -2527,6 +2632,13 @@
                 <input type="checkbox" id="dh-hw-10" data-label="Entry Lever/Door Handle" data-scope="Provide and install {qty} Entry Lever/Door Handle for this door; configure as required" />
                 <input type="number" class="cb-qty" value="1" min="1" disabled />
                 <label class="cb-label" for="dh-hw-10">Entry Lever/Door Handle</label>
+              </div>
+            </div>
+            <div class="cb-list">
+              <div class="cb-row">
+                <input type="checkbox" id="dh-hw-11" data-label="ADA Door Operator" data-scope="Provide and install {qty} ADA Door Operator{s} for this system deployment; configure as required" />
+                <input type="number" class="cb-qty" value="1" min="1" disabled />
+                <label class="cb-label" for="dh-hw-11">ADA Door Operator (Sandru-supplied)</label>
               </div>
             </div>
             <div id="dh-hw-custom"></div>
@@ -3826,6 +3938,323 @@
           </button>
         </div>
 
+        <!-- ===================== CUSTOM / ONE-OFF ===================== -->
+        <div id="type-custom" class="hidden">
+          <p class="page-title">Custom / One-Off Job</p>
+          <p class="page-sub">
+            For jobs that don't fit a template. Describe the work in your own
+            words and the AI rewrites it in house style. Tick the standard notes
+            that apply; everything else is left out.
+          </p>
+
+          <div class="card">
+            <div class="card-title">Client & site</div>
+            <div class="grid2">
+              <div class="field">
+                <label class="field-label">Company name</label
+                ><input type="text" id="cu-company" placeholder="e.g. Redside Partners" />
+              </div>
+              <div class="field">
+                <label class="field-label">Primary contact</label
+                ><input type="text" id="cu-contact" placeholder="" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">CC contacts (optional)</label
+              ><input type="text" id="cu-cc" placeholder="" />
+            </div>
+            <div class="field">
+              <label class="field-label">Property / building name</label
+              ><input type="text" id="cu-site" placeholder="" />
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label class="field-label">Street address</label
+                ><input type="text" id="cu-addr" placeholder="" />
+              </div>
+              <div class="field">
+                <label class="field-label">City, State ZIP</label
+                ><input type="text" id="cu-zip" placeholder="Seattle, WA" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Job scope</div>
+            <div class="grid2">
+              <div class="field">
+                <label class="field-label">Proposal title (optional)</label
+                ><input
+                  type="text"
+                  id="cu-title"
+                  placeholder="e.g. Doorking VoIP Upgrade for Parkside"
+                />
+              </div>
+              <div class="field">
+                <label class="field-label">System / brand name</label
+                ><input
+                  type="text"
+                  id="cu-system"
+                  placeholder="e.g. Doorking, ButterflyMX, camera system"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Scope items (one per line, rough wording is fine)</label
+              ><textarea
+                id="cu-scope"
+                rows="7"
+                placeholder="e.g.&#10;Disconnect landline from Doorking&#10;Install 1815-578 VoIP adapter, keep existing 1830-186 for programming&#10;Register VoIP adapter with Doorking support&#10;Test system"
+              ></textarea>
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label class="field-label">Cabling approach</label>
+                <select id="cu-cabling">
+                  <option value="none">No cabling work</option>
+                  <option value="reuse">Reuse existing cabling (change-order if faulty)</option>
+                  <option value="partial">Reuse most cabling + some new</option>
+                  <option value="new">Run new cabling</option>
+                  <option value="conduit">Run new cabling + Conduit (WA law)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label">New cabling covers (if any)</label
+                ><input
+                  type="text"
+                  id="cu-cabling-detail"
+                  placeholder="e.g. the two (2) new ADA operators"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Job-specific notes (one per line)</label
+              ><textarea
+                id="cu-notes"
+                rows="4"
+                placeholder="e.g. Existing Amazon/Ring equipment stays and will be integrated&#10;Firmware must be 6.3 or higher"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Customer-provided hardware</div>
+            <div class="field">
+              <label class="field-label">Vendor the customer buys from (optional)</label
+              ><input type="text" id="cu-vendor" placeholder="e.g. ButterflyMX, Reolink" />
+            </div>
+            <div class="field">
+              <label class="field-label">Customer-provided items (one per line, with quantities)</label
+              ><textarea
+                id="cu-custmats"
+                rows="3"
+                placeholder="e.g.&#10;1 ButterflyMX 8&quot; Surface Intercom&#10;12 smart deadbolts"
+              ></textarea>
+            </div>
+            <div class="cb-list">
+              <div class="cb-row">
+                <input type="checkbox" id="cu-ship-sandru" />
+                <label class="cb-label" for="cu-ship-sandru">Hardware ships to Sandru's office (not to site)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Sandru-provided materials</div>
+            <div class="cb-list" id="cu-mat-list">
+              <div class="cb-row">
+                <input type="checkbox" id="cu-mat-0" data-label="Cabling, Conduit, Connectors, Cable Support" />
+                <input type="number" class="cb-qty" value="1" min="1" disabled style="visibility:hidden" />
+                <label class="cb-label" for="cu-mat-0">Cabling, Conduit, Connectors, Cable Support</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="cu-mat-1" data-label="Power Supply" data-scope="Provide and install {qty} Power Supply for this system deployment; configure as required" />
+                <input type="number" class="cb-qty" value="1" min="1" disabled />
+                <label class="cb-label" for="cu-mat-1">Power Supply</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="cu-mat-2" data-label="Electrified Door Strike" data-scope="Provide and install {qty} Electrified Door Strike{s} for this system deployment; configure as required" />
+                <input type="number" class="cb-qty" value="1" min="1" disabled />
+                <label class="cb-label" for="cu-mat-2">Electrified Door Strike</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="cu-mat-3" data-label="ADA Door Operator" data-scope="Provide and install {qty} ADA Door Operator{s} for this system deployment; configure as required" />
+                <input type="number" class="cb-qty" value="1" min="1" disabled />
+                <label class="cb-label" for="cu-mat-3">ADA Door Operator</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="cu-mat-4" data-label="Networking Switch" data-scope="Provide and install {qty} Networking Switch{es} for this system deployment; configure as required" />
+                <input type="number" class="cb-qty" value="1" min="1" disabled />
+                <label class="cb-label" for="cu-mat-4">Networking Switch</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="cu-mat-5" data-label="UPS Backup Battery" data-scope="Provide and install {qty} UPS Backup Battery for this system deployment; configure as required" />
+                <input type="number" class="cb-qty" value="1" min="1" disabled />
+                <label class="cb-label" for="cu-mat-5">UPS Backup Battery</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="cu-mat-6" data-label="Ceiling Access Hatches" data-scope="Provide and install {qty} Ceiling Access Hatch{es} for this system deployment" />
+                <input type="number" class="cb-qty" value="1" min="1" disabled />
+                <label class="cb-label" for="cu-mat-6">Ceiling Access Hatches</label>
+              </div>
+            </div>
+            <div id="cu-mat-custom"></div>
+            <button class="add-btn" onclick="addCustom('cu-mat-custom')">
+              + Add custom material
+            </button>
+            <p class="note-text">
+              Custom materials aren't priced automatically. Add a matching line
+              item under Pricing. "Other miscellaneous materials" is always
+              added to the list.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Standard notes</div>
+            <div class="cb-list">
+              <div class="cb-row"><input type="checkbox" id="cu-std-scopelimit" checked /><label class="cb-label" for="cu-std-scopelimit">Scope limit (only this scope + materials; anything else is a change-order)</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-std-laborlimit" /><label class="cb-label" for="cu-std-laborlimit">Labor-hours limit (labor-driven variant of the scope limit)</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-std-sitewalk" /><label class="cb-label" for="cu-std-sitewalk">Prepared without a site walk</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-std-conduit" /><label class="cb-label" for="cu-std-conduit">WA conduit rule (anything under 7ft)</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-std-ceiling" /><label class="cb-label" for="cu-std-ceiling">Ceiling cuts covered by access hatches</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-std-tenant" /><label class="cb-label" for="cu-std-tenant">On-site staff coordinate tenant access</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-std-internet" /><label class="cb-label" for="cu-std-internet">Customer provides hard-wired internet</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-std-database" /><label class="cb-label" for="cu-std-database">Database built by on-site staff + vendor support</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-std-credentials" /><label class="cb-label" for="cu-std-credentials">Credentials assigned/distributed by staff + vendor</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-std-vendortraining" /><label class="cb-label" for="cu-std-vendortraining">System training provided by the vendor</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-std-subscription" /><label class="cb-label" for="cu-std-subscription">Vendor subscription fees paid directly to the vendor</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-std-strikes" /><label class="cb-label" for="cu-std-strikes">Door strikes/maglocks excluded unless field-verified</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-std-existing" /><label class="cb-label" for="cu-std-existing">Not responsible for existing equipment on site</label></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Training & labor</div>
+            <div class="grid2">
+              <div class="field">
+                <label class="field-label">Customer training bullet in scope?</label>
+                <select id="cu-training">
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label">Training on their… (system name)</label
+                ><input
+                  type="text"
+                  id="cu-training-system"
+                  placeholder="e.g. newly upgraded Doorking system"
+                />
+              </div>
+            </div>
+            <div class="cb-list">
+              <div class="cb-row"><input type="checkbox" id="cu-lab-design" checked /><label class="cb-label" for="cu-lab-design">Design</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-lab-installation" checked /><label class="cb-label" for="cu-lab-installation">Installation</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-lab-setup" checked /><label class="cb-label" for="cu-lab-setup">Setup</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-lab-programming" checked /><label class="cb-label" for="cu-lab-programming">Programming</label></div>
+              <div class="cb-row"><input type="checkbox" id="cu-lab-training" checked /><label class="cb-label" for="cu-lab-training">Customer Training</label></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Pricing</div>
+            <div class="grid3">
+              <div class="field">
+                <label class="field-label">Labor hours</label
+                ><input
+                  type="number"
+                  id="cu-lhrs"
+                  value=""
+                  oninput="calcPrice('cu')"
+                />
+              </div>
+              <div class="field">
+                <label class="field-label">Rate ($/hr) — standard</label
+                ><input
+                  type="number"
+                  id="cu-lrate"
+                  value=""
+                  oninput="calcPrice('cu')"
+                />
+              </div>
+              <div class="field">
+                <label class="field-label">Labor discount %</label
+                ><input
+                  type="number"
+                  id="cu-ldisc"
+                  value="0"
+                  min="0"
+                  max="100"
+                  oninput="calcPrice('cu')"
+                />
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field" style="grid-column: 1/-1">
+                <label class="field-label">Materials line items</label>
+                <div class="line-items" id="cu-lineitems"></div>
+                <button
+                  type="button"
+                  class="add-btn"
+                  onclick="addLineItem('cu')"
+                >
+                  + Add line item
+                </button>
+                <p class="note-text">
+                  Adding line items auto-fills Materials cost below. You can
+                  still type a different number into Materials cost directly to
+                  override it.
+                </p>
+              </div>
+              <div class="field">
+                <label class="field-label">Materials cost ($)</label
+                ><input
+                  type="number"
+                  id="cu-mcost"
+                  value=""
+                  oninput="calcPrice('cu')"
+                />
+              </div>
+              <div class="field">
+                <label class="field-label">Materials discount %</label
+                ><input
+                  type="number"
+                  id="cu-mdisc"
+                  value="0"
+                  min="0"
+                  max="100"
+                  oninput="calcPrice('cu')"
+                />
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label class="field-label">Overall discount %</label
+                ><input
+                  type="number"
+                  id="cu-odisc"
+                  value="0"
+                  min="0"
+                  max="100"
+                  oninput="calcPrice('cu')"
+                />
+              </div>
+              <div class="field">
+                <label class="field-label">Sales tax</label>
+                <select id="cu-tax" onchange="calcPrice('cu')">
+                  <option value="yes">Yes — 10.55%</option>
+                  <option value="no">No (tax exempt)</option>
+                </select>
+              </div>
+            </div>
+            <table class="price-table" id="cu-price-table"></table>
+          </div>
+
+          <button class="generate-btn" onclick="generate('cu')">
+            Generate proposal text →
+          </button>
+        </div>
+
         <!-- ===================== MONITORING INTRO EMAIL ===================== -->
         <div id="type-email" class="hidden">
           <p class="page-title">Monitoring Intro Email</p>
@@ -4096,7 +4525,7 @@ Using the job data below, produce a complete proposal in Sandru's house style, m
 VOICE: Third person, plain technical field-tech language, no marketing fluff. Quantities always written as "five (5)" — word followed by numeral in parentheses. Each scope item starts with a verb: "Install...", "Provide and install...", "Run...", "Remove/uninstall...", "Program and configure...", "Test...", "Terminate, test, and label...".
 
 STRUCTURE:
-1. Title line: "[System/Brand] Installation for [Property Name]" or "[Service] for [Property Name]". For access-control systems (ButterflyMX, Doorking, access control expansion), phrase it as "[Brand] Access Control Installation for [Property Name]". For camera systems, name the camera work as "Upgraded Camera System" (installs/upgrades with any new units), "Camera System" (straight new install), or "Camera System Takeover" (taking over an existing system with no new cameras), then " for [Property Name]". When monitoring service is included, append " + 12-Hour Monitoring" BEFORE "for", e.g. "Upgraded Camera System + 12-Hour Monitoring for Ion Queen Anne".
+1. Title line: "[System/Brand] Installation for [Property Name]" or "[Service] for [Property Name]". For access-control systems (ButterflyMX, Doorking, access control expansion), phrase it as "[Brand] Access Control Installation for [Property Name]". For camera systems, name the camera work as "Upgraded Camera System" (installs/upgrades with any new units), "Camera System Installation" (straight new install), or "Camera System Takeover" (taking over an existing system with no new cameras), then " for [Property Name]". Write the title as PLAIN TEXT with NO asterisks — Quotient's template already renders the title bold. When monitoring service is included, append " + 12-Hour Monitoring" BEFORE "for", e.g. "Upgraded Camera System + 12-Hour Monitoring for Ion Queen Anne".
 2. Job Site: property name on its own line, then the street address on the next line, then "City, ST ZIP" on the next line. Abbreviate compass directionals in the street (North → N, South → S, East → E, West → W).
 3. Scope of Work: a bulleted list of work items in the voice above.
    - OPEN with a one-line summary bullet naming the system being installed and the property, e.g. "* Install a new ButterflyMX access control system on site at [Property Name]" (often followed by " in [City]" when the city is known). Directly beneath it, add a nested sub-bullet stating how many total doors/openings/zones the system controls and naming them when known from the job data, e.g. "** This system will control one (1) total door; the Main Entrance".
@@ -4186,7 +4615,7 @@ LINE SPACING: Do NOT put a blank line between bullet lines. Every bullet and its
 
 WHAT TO BOLD — apply single-asterisk bold to exactly these elements and no others:
 
-1. The proposal title line (e.g. *ButterflyMX Access Control Installation for Sunset Condos*)
+1. NOT the title line — the proposal title is plain text with NO asterisks (e.g. ButterflyMX Access Control Installation for Sunset Condos); Quotient's template already renders it bold
 2. Every major section header, on its own line:
    *Job Site*
    *Scope of Work*
@@ -4202,6 +4631,34 @@ NEVER USE: #, ##, **double asterisks for bold**, numbered lists, | pipe tables, 
 
 LINKS: if a link is ever needed, Quotient renders "Link Text":https://url — the visible label in straight double quotes, then a colon, then the raw URL with NO space. Do NOT use Markdown link syntax [text](url).
 
+ADDITIONAL HOUSE PATTERNS — apply each one only when the job data calls for it (most are driven by explicit job-data lines such as SITE WALK, HARDWARE SUPPLY, INTERNET, etc.):
+   - DEFAULT CAMERA: when Sandru supplies the cameras and the job data does not name another model, the camera is "8MP Active Deterrence Cameras".
+   - CUSTOMER-SUPPLIED HARDWARE (any brand other than the ButterflyMX rules above — e.g. a labor-only camera job where the customer buys Reolink gear): scope reads "* Install [qty] [item] for this system deployment that [is/are] to be provided by the customer". Notes: "* *All [Brand] hardware and equipment is to be purchased by the customer directly*" / "** All of this hardware needs to be on site and ready prior to Sandru's arrival on site" / "** Any warranty claims or defective hardware are to be handled by the customer directly with [Brand]", then "* The only materials that Sandru Technologies will be providing for this installation are mentioned in the \"Materials\" list below" / "** Any additional materials needed that aren't provided by the customer will require a change-order with additional charges (pending customer approval)". List the items after the Notes, before *Materials*, under the bold header "*Materials to be Provided by the Customer:*". Those items never appear in Sandru's Materials or Total Materials. Sandru still lists the cabling, conduit and supporting materials it provides.
+   - NO SITE WALK (SITE WALK: not done): add the Notes caveat "* *This proposal was prepared without a site walk*" / "** The cable routes and labor in this proposal are based on the information provided by the customer; if field conditions require additional cabling or labor, a change-order will be issued with additional charges (pending customer approval)".
+   - CAMERA "WHAT'S INCLUDED" NOTE (when the job data asks for it): add the bold Notes bullet "* *This proposal includes mounting and aiming each camera, setting up the recorder, and setting up the mobile app*" and the scope line "* Set up the [Brand] mobile app for remote viewing on the customer's devices" (drop "[Brand] " when Sandru supplies the system). The camera install line itself still ends at "for this system deployment" — no aim tail.
+   - OUTDOOR CABLE RUNS (when the job data says some cameras or devices are outdoors): nest "** All exterior cable runs will use outdoor-rated cabling, and will be run in conduit wherever exposed" under the new-cabling bullet.
+   - BUTTERFLYMX WITHOUT AN INTERCOM (keypads/readers/controllers/locks only): program with "* Program and configure this newly installed ButterflyMX hardware in conjunction with Butterfly Support", skip the remove-existing-intercom line unless the job data names one, and use the internet sub-bullet "** This internet needs to be accessible/available in the location where the ButterflyMX door controllers will be installed".
+   - VENDOR HARDWARE SHIPPED TO SANDRU (HARDWARE DELIVERY: ships to Sandru): under the "purchased by the customer directly from Butterfly" note, use "** This hardware will be shipped directly to Sandru Technologies, and needs to be received prior to the installation date" instead of the on-site sub-bullet.
+   - SMART DEADBOLTS ON UNIT DOORS: under the opening summary add "** This system will also include smart deadbolts on all [N] unit doors". Scope: "* Install [N] [Smart Lock Model] Smart Deadbolts on the unit doors that are to be provided by the customer" then "* Program and configure these newly installed smart deadbolts in conjunction with Butterfly Support" (use the model from SMART LOCK MODEL; if it is not given, keep the literal placeholder "[Smart Lock Model]"). Notes: "* *The smart deadbolts will require [Wi-Fi coverage at each unit door / a lock hub — depends on the lock model selected]*" / "** This is not Sandru's responsibility; this is to be provided by the customer" (state the actual requirement when the model is known), and the tenant-access note "* *On-site staff will need to coordinate with the tenants beforehand so that we're able to access what's needed on the day of the installation*" / "** All [N] unit doors will need to be accessible to install the new smart deadbolts". List the deadbolts in the customer-provided materials list.
+   - FIRE ALARM ROOM DOORS (any access-controlled door into a fire alarm / FACP room): Notes "* *The Fire Alarm Room door hardware must continue to meet fire code requirements*" / "** The electric strike on this door will be fail-secure, and the door will continue to allow free egress from inside the room" / "*** Any Fire Department/Fire Marshal requirements for access to this room are to be confirmed by the customer prior to installation". Never propose a maglock on that door.
+   - GARAGE / VEHICLE ENTRY (LPR camera or vehicle reader): "* Install one (1) ButterflyMX LPR Camera at the [Gate] for this system deployment that is to be provided by the customer", the vehicle reader line, then "* Tie the LPR Camera and Vehicle Reader into the existing garage gate operator as required". Credentials examples in Notes include windshield tags.
+   - ELEVATOR CONTROLS: under the elevator controller line nest "** Sandru Technologies will coordinate with the elevator company for the elevator portion of this installation--see the Notes below". Use the third-party coordination note, and under "*Elevator Company's Scope of Work:*" list, as plain bullets: "* Provide access to the elevator machine/controller room at the time of installation", "* Interface the [ButterflyMX Elevator Controllers / new access control system] with the elevator's floor-select circuits", plus "* Run any required cabling through the elevator traveling cables to the cab readers" when there are readers inside the cabs, and "* Test elevator operation with the new access control system".
+   - ADA DOOR OPERATORS (Sandru-supplied): "* Provide and install [N] ADA Door Operator[s] at the [door names] for this system deployment; configure as required" with "** These ADA Door Operators will be tied into the new access control system" when they release with a credential. They belong in Sandru's Materials.
+   - SANDRU-RESOLD T-MOBILE 5G INTERNET (INTERNET: Sandru-resold T-Mobile 5G): scope "* Provide T-Mobile 5G internet service for this system deployment; install and configure the 5G router as required". Replace the customer-provides-internet note with "* *This proposal includes T-Mobile 5G internet service for the [System] system at $[rate]/month*" / "** This service is billed for the entire year in advance; it's not a monthly bill" / "** Sandru Technologies checked the T-Mobile signal on site, and it's strong" (only when the job data says the signal was checked) / "*** If the customer would prefer to get a 5G router directly from T-Mobile instead, this service can be removed from the proposal". The service is NOT part of Total Materials.
+   - EXISTING THIRD-PARTY EQUIPMENT STAYING ON SITE (e.g. Amazon/Ring): nest "** The existing [equipment] will remain installed and will be integrated with the new [System] system" under the relevant scope bullet, and add the bold Notes bullet "* *The existing [equipment] will remain installed and will be integrated with the new [System] system*". Do NOT state who performs the integration and add no responsibility sub-bullet unless the job data assigns it.
+   - DOORKING PHONE-LINE REPLACEMENT (replacing a landline with VoIP or cellular): title "Doorking VoIP Upgrade for [Property]" or "Doorking Cellular Upgrade for [Property]". Open with "* Replace the existing landline connection on the Doorking telephone entry system at [Property] with [a VoIP connection over the property's internet / Doorking's cellular service]" and a sub-bullet saying which device handles voice and which handles programming, then "* Disconnect the existing landline from the Doorking system".
+     VoIP (1815-578 VoIP Adapter Kit, keeping the existing 1830-186 TCP/IP adapter for programming): reuse the 1830-186 with the general reuse pattern, "* Register and configure this newly installed VoIP adapter in conjunction with Doorking Support"; Notes: hard-wired internet in the Telco Room (with the run-internet change-order sub-bullet), "* *Before any installation begins, the Master Code for the existing Doorking system will need to be provided to Sandru Technologies*" / "** This is required to register the new VoIP adapter with Doorking's VoIP server", and "* *There will be additional subscription fees associated with this Doorking VoIP service*" / "** Those fees would need to be paid directly to Doorking".
+     Cellular (1800-080 Cellular Voice & Data, which handles voice AND programming): "* Perform a cellular signal test at the Doorking system location prior to installation", "* Verify the existing Doorking system's firmware version prior to installation" / "** This cellular unit requires a Doorking 1830 Series system running firmware version 6.3 or higher", "* Remove/uninstall the existing Doorking 1830-186 TCP/IP adapter as required", "* Activate and configure this newly installed cellular unit in conjunction with Doorking Support"; Notes: signal-strength caveat with the antenna/relocation change-order, the 1830 Series firmware 6.3+ compatibility caveat with its change-order, "* *This Doorking cellular service requires a monthly DKS Cellular Service Plan*" / "** Those fees would need to be paid directly to Doorking", and "* This option does not require internet on-site; the Doorking system will communicate entirely over the cellular network".
+     Both: "* *Once the new [VoIP/cellular] connection has been tested and is working, the existing landline can be cancelled*" / "** This is not Sandru's responsibility; this is to be done by on-site staff directly". Labor is Installation, Setup, Programming; no customer-training bullet.
+
+CUSTOM / ONE-OFF JOBS - additional rules (apply when TYPE is Custom / One-Off):
+   - Use the TITLE from the job data when given (plain text, no asterisks); otherwise build one with rule 1.
+   - SCOPE ITEMS, NOTES and MATERIALS are the user's own rough wording. Rewrite each into house voice (verb-first, "one (1)" quantities, nested ** / *** detail) without adding equipment, steps, or promises that are not in the job data. Keep the user's order. Keep part numbers, model names and door/location names exactly as given.
+   - CUSTOMER-PROVIDED MATERIALS go in the "Install ... that [is/are] to be provided by the customer" form and in a "*Materials to be Provided by the Customer:*" list (append " (directly from [Vendor])" to that header when a vendor is named). They are never in Sandru's Materials.
+   - STANDARD NOTES: include exactly the standard notes listed under STANDARD NOTES, in their house wording from rule 4 and the patterns above, after any notes derived from the job's own NOTES. Do not add standard notes that are not listed.
+   - CABLING follows the CABLING line (reuse / partial reuse / new / new + conduit / none) using rules 3 and 3c. When CABLING is "none", write no cabling bullets.
+   - CUSTOMER TRAINING bullet only when CUSTOMER TRAINING is yes, phrased with the given system name. LABOR lists exactly the LABOR CATEGORIES given, in that order.
+
 LIFTMASTER / myQ SYSTEMS - additional rules (apply when TYPE is LiftMaster Access Control):
    - Opening bullet: "* Install a new LiftMaster access control system for [Property]" (or "* Expand the existing LiftMaster access control system at [Property] to cover additional doors"), with the nested door count: "** This system will control [N] total doors on site".
    - Program the hardware with "* Program and configure this newly installed LiftMaster hardware as required; tie to the existing network" - LiftMaster is configured by Sandru, not by a vendor support line.
@@ -4216,7 +4673,7 @@ LIFTMASTER / myQ SYSTEMS - additional rules (apply when TYPE is LiftMaster Acces
      * *Sandru Technologies is not responsible for the operation of existing equipment that is installed on site*
 
 ASTRAGAL INSTALLATIONS — additional rules (apply when TYPE is Astragal Installation; these override the general system-opening rules wherever they conflict):
-   - Title: "*Full-Door Interlocking Astragal Installation for [Property Name]*". When related access-control repairs are included, use "*Door Hardware Repairs + Astragal Installation for [Property Name]*".
+   - Title (plain text, no asterisks): "Full-Door Interlocking Astragal Installation for [Property Name]". When related access-control repairs are included, use "Door Hardware Repairs + Astragal Installation for [Property Name]".
    - Open Scope of Work with "* Install a number of astragals on site at [Property Name]" (or name the related repairs in the same opening bullet when provided), followed by "* Sandru Technologies will install a total of [N] astragals on site".
    - Then use "* Provide and install [N] Full-Door Interlocking Astragals for this deployment". If exact door locations are supplied, follow this with the lead bullet "* These astragals will be installed on the following doors:" and put every supplied door/location on its own consecutive "** " sub-bullet. Preserve supplied in-swing/out-swing labels.
    - If the swing mix is unknown, add the consecutive sub-bullet "** These will be either in-swing or out-swing models (depending on the door)". If exact in-swing and out-swing counts are supplied, state the actual breakdown in a "** " sub-bullet instead.
@@ -4603,7 +5060,10 @@ Now generate the full proposal using this job data:
         wifi: "wifi",
         ax: "accessexpansion",
         lm: "liftmaster",
+        cu: "custom",
       };
+      // Every tab with a Pricing card, in tab order.
+      const PRICED_PREFIXES = ["bf", "cam", "dk", "dh", "ast", "wifi", "ax", "lm", "cu"];
       const TYPE_LABELS = {
         butterfly: "ButterflyMX",
         camera: "Camera System",
@@ -4613,6 +5073,7 @@ Now generate the full proposal using this job data:
         wifi: "WiFi / Networking",
         accessexpansion: "Access Expansion",
         liftmaster: "LiftMaster / myQ",
+        custom: "Custom / One-Off",
         email: "Monitoring Email",
       };
       let currentType = "butterfly";
@@ -4672,14 +5133,14 @@ Now generate the full proposal using this job data:
           });
 
         const custom = {};
-        document.querySelectorAll('[id$="-custom"]').forEach((container) => {
+        document.querySelectorAll('[id$="-custom"]:not([id^="type-"])').forEach((container) => {
           custom[container.id] = Array.from(
             container.querySelectorAll(".custom-row input[type=text]"),
           ).map((input) => input.value);
         });
 
         const lineItems = {};
-        ["bf", "cam", "dk", "dh", "ast", "wifi", "ax", "lm"].forEach((prefix) => {
+        PRICED_PREFIXES.forEach((prefix) => {
           const container = v(prefix + "-lineitems");
           lineItems[prefix] = container
             ? Array.from(container.querySelectorAll(".line-item-row")).map(
@@ -4723,7 +5184,7 @@ Now generate the full proposal using this job data:
               }
             },
           );
-          document.querySelectorAll('[id$="-custom"]').forEach((container) => {
+          document.querySelectorAll('[id$="-custom"]:not([id^="type-"])').forEach((container) => {
             container.innerHTML = "";
           });
           Object.entries(snapshot.custom || {}).forEach(
@@ -4734,7 +5195,7 @@ Now generate the full proposal using this job data:
           Object.keys(checkboxLineItemRows).forEach(
             (key) => delete checkboxLineItemRows[key],
           );
-          ["bf", "cam", "dk", "dh", "ast", "wifi", "ax", "lm"].forEach((prefix) => {
+          PRICED_PREFIXES.forEach((prefix) => {
             const container = v(prefix + "-lineitems");
             if (container) container.innerHTML = "";
             (snapshot.lineItems?.[prefix] || []).forEach((item) =>
@@ -4748,7 +5209,7 @@ Now generate the full proposal using this job data:
           applyStandardLaborRate();
           // Reapply explicitly entered material totals after line-item reconstruction;
           // users are allowed to override the calculated line-item sum.
-          ["bf", "cam", "dk", "dh", "ast", "wifi", "ax", "lm"].forEach((prefix) => {
+          PRICED_PREFIXES.forEach((prefix) => {
             const savedMaterials = snapshot.controls[prefix + "-mcost"];
             if (savedMaterials !== undefined && v(prefix + "-mcost"))
               v(prefix + "-mcost").value = savedMaterials;
@@ -4980,6 +5441,7 @@ Now generate the full proposal using this job data:
         "wifi",
         "accessexpansion",
         "liftmaster",
+        "custom",
         "email",
       ];
       function switchType(t) {
@@ -5010,6 +5472,7 @@ Now generate the full proposal using this job data:
           wifi: "wifi",
           accessexpansion: "ax",
           liftmaster: "lm",
+          custom: "cu",
         }[t];
       }
 
@@ -5556,6 +6019,7 @@ ${phone} | ${email} | https://www.sandrumonitoring.com/`;
             "lm-lhrs",
             "lm-lrate",
           ],
+          cu: ["cu-site", "cu-addr", "cu-zip", "cu-scope", "cu-lrate"],
         };
         const errors = [];
         let firstInvalid = null;
@@ -5726,6 +6190,11 @@ SITE:${val("bf-site")}|ADDRESS:${val("bf-addr")}, ${val("bf-zip")}
 JOB TYPE:${val("bf-jobtype")}|DOORS:${val("bf-doors")}|EXISTING SYSTEM:${existingSys}
 CABLING:${cabledDesc}
 SPECIAL NOTES:${val("bf-notes") || "none"}
+HARDWARE DELIVERY:${val("bf-delivery") === "sandru" ? "ships to Sandru" : "on site before Sandru arrives"}
+INTERNET:${val("bf-internet") === "tmobile" ? `Sandru-resold T-Mobile 5G at ${fmt(num("bf-5g-rate"))}/month, billed annually in advance; signal ${val("bf-5g-signal") === "yes" ? "checked on site and strong" : "not checked"}` : "customer provides hard-wired internet"}
+SMART DEADBOLTS:${num("bf-locks") > 0 ? numWord(num("bf-locks")) + " unit doors; SMART LOCK MODEL:" + (val("bf-lock-model") || "not given") : "none"}
+EXISTING EQUIPMENT STAYING + INTEGRATED:${val("bf-thirdparty") || "none"}
+SITE WALK:${v("bf-sitewalk")?.checked ? "not done" : "not flagged"}
 BUTTERFLYMX HARDWARE (${bmxSupply === "sandru" ? "Sandru-supplied, cost included in Total Materials" : "customer-provided vendor-direct, NOT in Total Materials"}):${bmx.map((i) => numWord(i.qty) + " " + i.label).join("; ") || "none"}
 SANDRU MATERIALS:${mats.map((i) => numWord(i.qty) + " " + i.label).join("; ") || "none"}
 TOTAL MATERIALS:${fmt(p.matsNet || p.m || 0)}
@@ -5755,7 +6224,11 @@ SITE:${val("cam-site")}|ADDRESS:${val("cam-addr")}, ${val("cam-zip")}
 TOTAL CAMERAS:${val("cam-total")}|CABLING:${val("cam-cabling")}
 CAMERA BREAKDOWN:${val("cam-breakdown") || "n/a — use total only"}
 RECORDING:${val("cam-recording")}|NVR SPEC:${val("cam-nvr") || "n/a"}
-HARDWARE:${hwItems.join("; ") || "none"}
+HARDWARE SUPPLY:${val("cam-supply") === "customer" ? `customer supplies ${val("cam-cust-brand") || "their own"} hardware (labor only) — CUSTOMER-SUPPLIED HARDWARE:${val("cam-cust-items") || "not itemized"}` : "Sandru supplies"}
+HARDWARE${val("cam-supply") === "customer" ? " (Sandru-provided supporting materials only)" : ""}:${hwItems.join("; ") || "none"}
+SITE WALK:${v("cam-sitewalk")?.checked ? "not done" : "not flagged"}
+WHAT'S-INCLUDED NOTE (mounting, aiming, recorder & app setup):${v("cam-included")?.checked ? "yes" : "no"}
+OUTDOOR CABLE RUNS:${v("cam-outdoor")?.checked ? "yes" : "no"}
 MONITORING:${monOn ? `YES — ${val("cam-mon-count")} cameras at ${fmt(num("cam-mon-rate"))}/camera/mo, ${val("cam-mon-disc") || 0}% disc, ${val("cam-mon-term")} months` : "No monitoring"}
 SPECIAL NOTES:${val("cam-notes") || "none"}
 TOTAL MATERIALS:${fmt(p.matsNet || p.m || 0)}
@@ -5944,6 +6417,68 @@ EXISTING SYSTEM:${val("lm-existing") || "none"}|KEY FOBS:${val("lm-fobs") || "no
 TRANSFER TENANT DATABASE:${val("lm-dbtransfer")}|SUBSCRIPTION QUOTE #:${val("lm-subquote") || "not referenced"}
 HARDWARE:${hwItems.join("; ") || "none"}
 SPECIAL NOTES:${val("lm-notes") || "none"}
+TOTAL MATERIALS:${fmt(p.matsNet || p.m || 0)}
+TOTAL LABOR:${fmt(p.laborNet || p.laborGross || 0)}
+HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}`;
+        } else if (prefix === "cu") {
+          const lines = (id) =>
+            val(id)
+              .split(/\n+/)
+              .map((line) => line.trim())
+              .filter(Boolean);
+          const mats = getItems("cu-mat-list", "cu-mat-custom");
+          const STANDARD_NOTES = {
+            "cu-std-scopelimit": "Scope limit (proposal only covers this scope + materials)",
+            "cu-std-laborlimit": "Labor-hours limit (labor-driven variant)",
+            "cu-std-sitewalk": "Prepared without a site walk",
+            "cu-std-conduit": "WA conduit rule (anything under 7ft)",
+            "cu-std-ceiling": "Ceiling cuts covered by ceiling access hatches",
+            "cu-std-tenant": "On-site staff coordinate tenant access",
+            "cu-std-internet": "Customer provides hard-wired internet",
+            "cu-std-database": "Database built by on-site staff + vendor support",
+            "cu-std-credentials": "Credentials assigned/distributed by on-site staff + vendor support",
+            "cu-std-vendortraining": "System training provided by the vendor",
+            "cu-std-subscription": "Vendor subscription fees paid directly to the vendor",
+            "cu-std-strikes": "Door strikes/maglocks excluded unless confirmed after field verification",
+            "cu-std-existing": "Sandru not responsible for the operation of existing equipment on site",
+          };
+          const standardNotes = Object.entries(STANDARD_NOTES)
+            .filter(([id]) => v(id)?.checked)
+            .map(([, label]) => label);
+          const laborCats = [
+            ["cu-lab-design", "Design"],
+            ["cu-lab-installation", "Installation"],
+            ["cu-lab-setup", "Setup"],
+            ["cu-lab-programming", "Programming"],
+            ["cu-lab-training", "Customer Training"],
+          ]
+            .filter(([id]) => v(id)?.checked)
+            .map(([, label]) => label);
+          const cablingDesc = {
+            none: "none — no cabling work",
+            reuse: "reuse existing cabling (no new cabling included)",
+            partial: "reuse existing cabling for the majority; new cabling only for: " + (val("cu-cabling-detail") || "[not specified]"),
+            new: "run new cabling" + (val("cu-cabling-detail") ? " for " + val("cu-cabling-detail") : ""),
+            conduit: "run new cabling with Conduit per WA State Law" + (val("cu-cabling-detail") ? " for " + val("cu-cabling-detail") : ""),
+          }[val("cu-cabling")];
+          const custMats = lines("cu-custmats");
+
+          prompt =
+            PROMPT_HEADER +
+            `GENERATE_PROPOSAL|TYPE:Custom / One-Off
+CLIENT:${val("cu-company") || "not given"}|CONTACT:${val("cu-contact") || "not given"}|CC:${val("cu-cc") || "none"}
+SITE:${val("cu-site")}|ADDRESS:${val("cu-addr")}, ${val("cu-zip")}
+TITLE:${val("cu-title") || "build one from rule 1"}|SYSTEM:${val("cu-system") || "not given"}
+SCOPE ITEMS (rewrite in house voice, keep order):
+${lines("cu-scope").map((line) => "- " + line).join("\n")}
+CABLING:${cablingDesc}
+CUSTOMER-PROVIDED MATERIALS${val("cu-vendor") ? " (directly from " + val("cu-vendor") + ")" : ""}:${custMats.length ? "\n" + custMats.map((line) => "- " + line).join("\n") : "none"}
+HARDWARE DELIVERY:${custMats.length ? (v("cu-ship-sandru")?.checked ? "ships to Sandru" : "on site before Sandru arrives") : "n/a"}
+SANDRU MATERIALS:${mats.map((i) => numWord(i.qty) + " " + i.label).join("; ") || "none"}
+JOB-SPECIFIC NOTES (rewrite in house voice):${lines("cu-notes").length ? "\n" + lines("cu-notes").map((line) => "- " + line).join("\n") : "none"}
+STANDARD NOTES:${standardNotes.join("; ") || "none"}
+CUSTOMER TRAINING:${val("cu-training") === "yes" ? "yes — on their " + (val("cu-training-system") || (val("cu-system") ? "new " + val("cu-system") + " system" : "new system")) : "no"}
+LABOR CATEGORIES:${laborCats.join(", ") || "Installation"}
 TOTAL MATERIALS:${fmt(p.matsNet || p.m || 0)}
 TOTAL LABOR:${fmt(p.laborNet || p.laborGross || 0)}
 HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}`;
@@ -6137,7 +6672,10 @@ HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}
       });
 
       // ── INIT ALL PRICE TABLES ─────────────────────────────────────
-      ["bf", "cam", "dk", "dh", "ast", "wifi", "ax", "lm"].forEach(calcPrice);
+      // The default camera is pre-checked; give it its pricing row before any
+      // saved draft is restored (restore rebuilds line items from the draft).
+      if (v("cam-hw-0")?.checked) syncCheckboxLineItem(v("cam-hw-0"));
+      PRICED_PREFIXES.forEach(calcPrice);
       syncConditionalFields();
       renderTemplates();
       renderHistory();
