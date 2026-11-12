@@ -68,9 +68,6 @@ Parkside
 ** If the signal is not strong enough, an external antenna or a different mounting location may be required; this would require a change-order with additional charges (pending customer approval)
 * *This cellular unit is only compatible with Doorking 1830 Series systems running firmware version 6.3 or higher*
 ** If the existing system's firmware is below version 6.3 and cannot be updated, or a board replacement is needed, a change-order will be issued with additional charges (pending customer approval)
-* *This Doorking cellular service requires a monthly DKS Cellular Service Plan*
-** Those fees would need to be paid directly to Doorking
-* This option does not require internet on-site; the Doorking system will communicate entirely over the cellular network
 * *Once the new cellular connection has been tested and is working, the existing landline can be cancelled*
 ** This is not Sandru's responsibility; this is to be done by on-site staff directly
 * *This proposal only covers the above-mentioned Scope of Work and the material list below*
