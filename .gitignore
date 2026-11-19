@@ -5,3 +5,6 @@
 
 # Downloaded Quotient proposals contain customer names, addresses and prices
 corpus/
+
+# Proposal drafts contain client names, contacts and addresses
+proposals/
