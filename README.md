@@ -4,7 +4,7 @@ An internal tool for Sandru Technologies that helps techs quickly build job prop
 
 ## How it works
 
-- **`public/index.html`** — the single-page app. Sign in with a Google account restricted to `@sandrutech.com`. Fill out job details across tabs (ButterflyMX, Camera, Doorking, Door Hardware, Astragal Installation, WiFi, Access Expansion, LiftMaster, and Custom / One-Off for jobs that fit no template). Checking a hardware/material box (with quantity) automatically adds a matching line item to that tab's pricing section — just fill in the price.
+- **`public/index.html`** — the single-page app. Sign in with a Google account restricted to `@sandrutech.com`. Fill out job details across tabs (ButterflyMX, Camera, Doorking, Door Hardware, Astragal Installation, WiFi, Access Expansion, LiftMaster, and Custom / One-Off for jobs that fit no template). Checking a hardware/material box (with quantity) automatically adds a matching line item to that tab's pricing section — just fill in the price. A Contacts card (name, email, company) shows a contacts table above the generated proposal; it is never sent to the AI.
 - **`functions/index.js`** — Firebase Cloud Functions that verify the signed-in user's Firebase ID token and email domain. `generateProposal` uses Anthropic to write proposal text; `extractProposalData` uses OpenAI Structured Outputs to map pasted job information into the form.
 - **`firebase.json`** — hosting config. Includes a rewrite so requests to `/api/generateProposal` on the hosting domain are forwarded to the Cloud Function, so the frontend never needs a hardcoded function URL.
 - **`public/404.html`** — default Firebase 404 page.

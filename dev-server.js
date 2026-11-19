@@ -136,7 +136,7 @@ const server = http.createServer(async (req, res) => {
       if (url.pathname === "/api/generateProposal" && req.headers.authorization === "Bearer local-test-token") {
         let prompt = null;
         try { prompt = JSON.parse(reqBody.toString("utf8")).prompt; } catch {}
-        const responseJson = { text: `*ButterflyMX Access Control Installation for Cedar Ridge Apartments*
+        const responseJson = { text: `ButterflyMX Access Control Installation for Cedar Ridge Apartments
 
 *Job Site*
 Cedar Ridge Apartments
@@ -152,7 +152,6 @@ Bellevue, WA 98004
 *Materials*
 * Black PVC Board
 * Cabling, Conduit, Connectors, Cable Support
-Total Materials: $300.00
 
 *Labor*
 * Installation and programming labor

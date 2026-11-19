@@ -281,6 +281,32 @@
         color: var(--red);
       }
 
+      /* CONTACTS */
+      .contact-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-top: 8px;
+      }
+      .contact-row input {
+        flex: 1 1 160px;
+        min-width: 0;
+      }
+      .contacts-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+      .contacts-table th,
+      .contacts-table td {
+        text-align: left;
+        padding: 6px 8px;
+        border-bottom: 1px solid var(--gray-200);
+        overflow-wrap: anywhere;
+      }
+
       /* LINE ITEMS (materials pricing) */
       .line-items {
         display: flex;
@@ -866,6 +892,18 @@
           </div>
         </section>
 
+        <section class="card contacts-card" aria-label="Proposal contacts">
+          <div class="card-title">Contacts</div>
+          <p class="note-text">
+            Shown above the generated proposal for your reference. Not sent to
+            the AI and not part of the Quotient text.
+          </p>
+          <div id="contacts-list"></div>
+          <button type="button" class="add-btn" onclick="addContactRow()">
+            + Add contact
+          </button>
+        </section>
+
         <div
           id="validation-summary"
           class="validation-summary hidden"
@@ -1012,6 +1050,7 @@
                 <select id="bf-internet">
                   <option value="customer">Customer provides hard-wired internet</option>
                   <option value="tmobile">Sandru-resold T-Mobile 5G</option>
+                  <option value="bmx-cellular">ButterflyMX cellular router (customer-provided)</option>
                 </select>
               </div>
             </div>
@@ -1211,6 +1250,11 @@
                 <input type="checkbox" id="bf-bmx-11" data-label="ButterflyMX LPR Camera" data-scope="Install {qty} ButterflyMX LPR Camera{s} for this system deployment that {is} to be provided by the customer" />
                 <input type="number" class="cb-qty" value="1" min="1" disabled />
                 <label class="cb-label" for="bf-bmx-11">ButterflyMX LPR Camera</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="bf-bmx-12" data-label="ButterflyMX Cellular Router" data-scope="Install {qty} ButterflyMX Cellular Router{s} for this system deployment that {is} to be provided by the customer" />
+                <input type="number" class="cb-qty" value="1" min="1" disabled />
+                <label class="cb-label" for="bf-bmx-12">ButterflyMX Cellular Router</label>
               </div>
             </div>
             <div id="bf-bmx-custom"></div>
@@ -1640,6 +1684,15 @@
 
           <div class="card">
             <div class="card-title">Hardware supply & extras</div>
+            <div class="field">
+              <label class="field-label">Camera job type</label>
+              <select id="cam-jobtype">
+                <option value="new">New camera system installation</option>
+                <option value="upgrade">Upgrade of a system Sandru already runs</option>
+                <option value="takeover-upgrade">Takeover + upgrade (adding/replacing cameras)</option>
+                <option value="takeover">Takeover only (no new cameras)</option>
+              </select>
+            </div>
             <div class="grid2">
               <div class="field">
                 <label class="field-label">Who supplies the cameras/recorder?</label>
@@ -1917,6 +1970,11 @@
                 <input type="checkbox" id="cam-hw-21" data-label="Ceiling Access Hatches" data-scope="Provide and install {qty} Ceiling Access Hatch{es} for this system deployment" />
                 <input type="number" class="cb-qty" value="1" min="1" disabled />
                 <label class="cb-label" for="cam-hw-21">Ceiling Access Hatches</label>
+              </div>
+              <div class="cb-row">
+                <input type="checkbox" id="cam-hw-23" data-label="24-Port High-Powered PoE Networking Switch" data-scope="Provide and install {qty} 24-Port High-Powered PoE Networking Switch for this system deployment; configure as required" />
+                <input type="number" class="cb-qty" value="1" min="1" disabled />
+                <label class="cb-label" for="cam-hw-23">24-Port High-Powered PoE Networking Switch</label>
               </div>
               <div class="cb-row">
                 <input type="checkbox" id="cam-hw-22" data-label="Unifi Router and IP Power Conditioner" data-scope="Provide and install {qty} Unifi Router and IP Power Conditioner for this system deployment; configure as required" />
@@ -4374,6 +4432,7 @@
         </div>
 
         <div class="field" id="output-wrap" style="display: none">
+          <div id="contacts-output" class="hidden" style="margin-bottom: 16px"></div>
           <label class="field-label" id="output-label"
             >Generated proposal</label
           >
@@ -4525,7 +4584,7 @@ Using the job data below, produce a complete proposal in Sandru's house style, m
 VOICE: Third person, plain technical field-tech language, no marketing fluff. Quantities always written as "five (5)" — word followed by numeral in parentheses. Each scope item starts with a verb: "Install...", "Provide and install...", "Run...", "Remove/uninstall...", "Program and configure...", "Test...", "Terminate, test, and label...".
 
 STRUCTURE:
-1. Title line: "[System/Brand] Installation for [Property Name]" or "[Service] for [Property Name]". For access-control systems (ButterflyMX, Doorking, access control expansion), phrase it as "[Brand] Access Control Installation for [Property Name]". For camera systems, name the camera work as "Upgraded Camera System" (installs/upgrades with any new units), "Camera System Installation" (straight new install), or "Camera System Takeover" (taking over an existing system with no new cameras), then " for [Property Name]". Write the title as PLAIN TEXT with NO asterisks — Quotient's template already renders the title bold. When monitoring service is included, append " + 12-Hour Monitoring" BEFORE "for", e.g. "Upgraded Camera System + 12-Hour Monitoring for Ion Queen Anne".
+1. Title line: "[System/Brand] Installation for [Property Name]" or "[Service] for [Property Name]". For access-control systems (ButterflyMX, Doorking, access control expansion), phrase it as "[Brand] Access Control Installation for [Property Name]". For camera systems, name the camera work as "Upgraded Camera System" (installs/upgrades with any new units), "Camera System Installation" (straight new install), or "Camera System Takeover" (taking over an existing system with no new cameras), then " for [Property Name]". When Sandru takes over an existing system AND adds or replaces cameras (JOB TYPE: takeover + upgrade), the title is instead "Takeover and Upgrade Existing Camera Installation at [Property Name]". Write the title as PLAIN TEXT with NO asterisks — Quotient's template already renders the title bold. When monitoring service is included, append " + 12-Hour Monitoring" BEFORE "for", e.g. "Upgraded Camera System + 12-Hour Monitoring for Ion Queen Anne".
 2. Job Site: property name on its own line, then the street address on the next line, then "City, ST ZIP" on the next line. Abbreviate compass directionals in the street (North → N, South → S, East → E, West → W).
 3. Scope of Work: a bulleted list of work items in the voice above.
    - OPEN with a one-line summary bullet naming the system being installed and the property, e.g. "* Install a new ButterflyMX access control system on site at [Property Name]" (often followed by " in [City]" when the city is known). Directly beneath it, add a nested sub-bullet stating how many total doors/openings/zones the system controls and naming them when known from the job data, e.g. "** This system will control one (1) total door; the Main Entrance".
@@ -4586,16 +4645,16 @@ STRUCTURE:
    - Monitoring intro (camera systems WITH monitoring): "* This proposal includes 12-hour monitoring service for the installed cameras" / "** *For this service, the customer will need to provide high-speed internet with a minimum of 8MB/s uploading speed per camera*" / "*** A dedicated public static-IP + handoff will be required as well - this is to be done by the customer".
    - Remote access (camera systems): "* This system has remote capabilities, and the customer will be able to access the live feeds of any monitored camera from a desktop/mobile device".
    - Cabling recap for camera systems uses the PARTIAL wording when new cabling was run: "* *As stated above, Sandru Technologies will be reusing the existing cabling for the majority of this system installation*", same change-order sub-bullet, then "*** The only new cabling included in this proposal is for the [N] new cameras being installed in new locations".
-5. Materials: a SINGLE bulleted list of every Sandru-provided hardware/material item with its quantity and NO prices — do not show per-item costs. For ButterflyMX proposals, apply rules 3a and 3d: include Sandru-supplied ButterflyMX hardware, but exclude all customer-provided vendor-direct ButterflyMX hardware because it is listed only in the separate "Materials to be Provided by the Customer (directly from ButterflyMX):" list. Add "* Other miscellaneous materials" as the final bullet. Then, on its own line directly below the list, show the combined materials total exactly as given in the job data (the TOTAL MATERIALS figure), labeled: "Total Materials: $X.XX". For camera systems, in addition to the itemized hardware, include the two standard supporting-materials bullets: "* Camera Brackets, Junction Boxes" directly after the camera item(s), and "* Cabling, Connectors, Cable Support" after the supporting network equipment (switch, speakers, injectors) and just before "* Other miscellaneous materials". Add "Fiber-Optic, Conduit," after "Cabling," only when the job runs fiber-optic cabling.
+5. Materials: a SINGLE bulleted list of every Sandru-provided hardware/material item with its quantity and NO prices — do not show per-item costs. For ButterflyMX proposals, apply rules 3a and 3d: include Sandru-supplied ButterflyMX hardware, but exclude all customer-provided vendor-direct ButterflyMX hardware because it is listed only in the separate "Materials to be Provided by the Customer (directly from ButterflyMX):" list. Add "* Other miscellaneous materials" as the final bullet. Do NOT output a "Total Materials" line or any materials dollar figure — materials pricing is entered in Quotient separately. For camera systems, in addition to the itemized hardware, include the two standard supporting-materials bullets: "* Camera Brackets, Junction Boxes" directly after the camera item(s), and "* Cabling, Connectors, Cable Support" after the supporting network equipment (switch, speakers, injectors) and just before "* Other miscellaneous materials". Add "Fiber-Optic, Conduit," after "Cabling," only when the job runs fiber-optic cabling.
 6. Labor: a bulleted list of the labor categories only — "* Design", "* Installation", "* Setup", "* Programming", "* Customer Training" — with NO hours and NO hourly rate. Then, on its own line directly below, show the labor lump sum exactly as given (the TOTAL LABOR figure), labeled: "Total Labor: $Y.YY".
-7. Do NOT output a Subtotal / Tax / grand Total pricing block — Quotient computes those from the totals entered into it separately. The only dollar figures in the proposal are the "Total Materials" and "Total Labor" lines above. If monitoring service is included, the ONLY monitoring dollar figure in the body is the per-camera monthly rate, expressed in the *Notes:* discount bullet (see the monitoring rules below) — do NOT add a separate "monthly recurring total" or contract-term line.
+7. Do NOT output a Subtotal / Tax / grand Total pricing block — Quotient computes those from the totals entered into it separately. The only dollar figure in the proposal is the "Total Labor" line above. If monitoring service is included, the ONLY monitoring dollar figure in the body is the per-camera monthly rate, expressed in the *Notes:* discount bullet (see the monitoring rules below) — do NOT add a separate "monthly recurring total" or contract-term line.
 8. Do NOT output any closing boilerplate. The "Important Notice About Hardware Pricing", "Terms and Conditions", "Payment Terms", and "Notes and Exclusions" blocks already live in the Quotient template that the quote is built from, so regenerating them here would only duplicate them. End the proposal after the Labor section.
 
 MONITORING SERVICE (when MONITORING is YES): do NOT output the "Why Video Monitoring?" section, the Sandru Monitoring video links, or the "Monitoring Service (12-Hour)" section. All of that text is fixed and already lives in the Quotient monitoring template. The only monitoring content you generate is job-specific, and it goes in the *Notes:* section:
    - The monitoring intro and internet-requirement bullets described in rule 4.
    - ONLY when the monitoring rate in the job data is below the standard $150/camera per month, add a bold lead bullet "* *This monitoring service has been discounted from $150/camera per month to $[rate]/camera per month*" using the actual rate; and when the total camera count is greater than 20, add the nested sub-bullet "** This is a \"bulk deal\" because this system has >20 cameras total". If the rate is the standard $150, omit the discount note entirely.
 
-SECTION ORDER is exactly: Title, *Job Site*, *Scope of Work*, *Notes:*, *Materials* (with Total Materials), *Labor* (with Total Labor). Output nothing after the Labor block.
+SECTION ORDER is exactly: Title, *Job Site*, *Scope of Work*, *Notes:*, *Materials* (no total line), *Labor* (with Total Labor). Output nothing after the Labor block.
 
 DO NOT invent dollar amounts or tax rates not provided below — use the exact figures given. DO NOT change any dollar figure from what's specified. Keep scope items grounded only in the job data provided — do not add equipment or steps not implied by it.
 
@@ -4631,7 +4690,15 @@ NEVER USE: #, ##, **double asterisks for bold**, numbered lists, | pipe tables, 
 
 LINKS: if a link is ever needed, Quotient renders "Link Text":https://url — the visible label in straight double quotes, then a colon, then the raw URL with NO space. Do NOT use Markdown link syntax [text](url).
 
+CAMERA TAKEOVERS (JOB TYPE: takeover or takeover + upgrade):
+   - Takeover + upgrade opens with "* Takeover and upgrade the existing camera video surveillance system at [Property]". When the existing camera count is NOT given, write the summary as "** Sandru Technologies will take over the existing camera system and add [N] new cameras; [breakdown, e.g. three (3) replacing existing cameras and three (3) in new locations]" and the takeover line as "* Takeover the existing cameras throughout [Property]; position and angle each camera to maximize coverage of the designated areas" — never invent a count. When the count IS given, use "* Takeover [N] existing cameras throughout [Property]; ..." and the normal total-camera summary.
+   - Reuse the existing cameras with the general reuse pattern ("* *Sandru Technologies will reuse the existing cameras for this system deployment*" / "** If any of the existing cameras are faulty and won't work, or aren't compatible with the new NVR, a change-order will be issued with additional charges (pending customer approval)") and recap it in Notes with "As stated above, ...".
+   - EVERY camera takeover adds these Notes: under the remote-access bullet nest "** For remote access to this camera system, the customer will need to provide internet on-site"; and "* *Before any installation begins, the customer will need to provide the administrator password for each existing camera*" / "** Without these passwords, Sandru Technologies would need to physically factory reset each camera one by one, which would require additional labor hours and would be run as a change-order with additional charges (pending customer approval)".
+   - Program line: "* Program and configure the existing cameras, these newly installed cameras, and this newly installed NVR as required; tie to the existing network" (drop the parts that don't apply).
+
 ADDITIONAL HOUSE PATTERNS — apply each one only when the job data calls for it (most are driven by explicit job-data lines such as SITE WALK, HARDWARE SUPPLY, INTERNET, etc.):
+   - DOOR STRIKE / MAGLOCK NOTES (any job type): add notes about door strikes or maglocks ONLY when the job data explicitly includes door strikes or maglocks. Never add them on your own.
+   - BUTTERFLYMX CELLULAR ROUTER (INTERNET: ButterflyMX cellular router): install it like any customer-provided ButterflyMX item and list it in the customer-provided materials. Replace the customer-provides-internet note with "* *This ButterflyMX system will connect to the internet through the ButterflyMX cellular router provided by the customer*" / "** The cellular service for this router is provided through ButterflyMX directly".
    - DEFAULT CAMERA: when Sandru supplies the cameras and the job data does not name another model, the camera is "8MP Active Deterrence Cameras".
    - CUSTOMER-SUPPLIED HARDWARE (any brand other than the ButterflyMX rules above — e.g. a labor-only camera job where the customer buys Reolink gear): scope reads "* Install [qty] [item] for this system deployment that [is/are] to be provided by the customer". Notes: "* *All [Brand] hardware and equipment is to be purchased by the customer directly*" / "** All of this hardware needs to be on site and ready prior to Sandru's arrival on site" / "** Any warranty claims or defective hardware are to be handled by the customer directly with [Brand]", then "* The only materials that Sandru Technologies will be providing for this installation are mentioned in the \"Materials\" list below" / "** Any additional materials needed that aren't provided by the customer will require a change-order with additional charges (pending customer approval)". List the items after the Notes, before *Materials*, under the bold header "*Materials to be Provided by the Customer:*". Those items never appear in Sandru's Materials or Total Materials. Sandru still lists the cabling, conduit and supporting materials it provides.
    - NO SITE WALK (SITE WALK: not done): add the Notes caveat "* *This proposal was prepared without a site walk*" / "** The cable routes and labor in this proposal are based on the information provided by the customer; if field conditions require additional cabling or labor, a change-order will be issued with additional charges (pending customer approval)".
@@ -4669,7 +4736,7 @@ LIFTMASTER / myQ SYSTEMS - additional rules (apply when TYPE is LiftMaster Acces
      * *The customer will need to provide a complete tenant list that contains the following at a minimum:* with the requirements as nested sub-bullets in this order - First and Last Name; Unit Number; Phone Number; Email Address; Existing Credential Information (if applicable). Write them as plain "** " sub-bullets, NOT as a numbered list.
      * *The customer will need to provide a reliable, hard-wired internet connection for this new LiftMaster system*
      * *This LiftMaster system does carry some subscription fees - those are highlighted below* (or "in a separate proposal (Quote Number: [N])" when SUBSCRIPTION QUOTE # is given) / "** This subscription is billed in advance for the year--it is NOT a monthly fee". When the subscription is billed per unit rather than per door, add "** That subscription is billed per-unit, and the number of units isn't changing with this system expansion" on expansions.
-     * *Door strikes and maglocks are not included in this proposal unless confirmed after field verification* / "** If any of that hardware is needed, a change-order will be issued with additional costs (pending customer approval)"
+     * *Door strikes and maglocks are not included in this proposal unless confirmed after field verification* / "** If any of that hardware is needed, a change-order will be issued with additional costs (pending customer approval)" — ONLY when the job data explicitly mentions door strikes or maglocks
      * *Sandru Technologies is not responsible for the operation of existing equipment that is installed on site*
 
 ASTRAGAL INSTALLATIONS — additional rules (apply when TYPE is Astragal Installation; these override the general system-opening rules wherever they conflict):
@@ -4681,12 +4748,12 @@ ASTRAGAL INSTALLATIONS — additional rules (apply when TYPE is Astragal Install
    - Include related access-control repairs and their hardware only when supplied in the job data. Apply the normal cabling-reuse/new-cabling wording only when CABLING is not "Not applicable".
    - Close the scope in this order: configure the newly installed astragals and latch guards as required (mention only included items); test all hardware and the entire system for functionality; then "* Customer training on their newly upgraded doors". This customer-training scope bullet is an explicit exception to the general non-camera rule above.
    - Notes must include "* *These astragals will be either in-swing or out-swing models*" with nested "** This is dependent on the door that these are being installed for" when the mix is unknown. Use the exact known swing breakdown instead when supplied. Include customer-facing discount explanations only when present in SPECIAL NOTES; do not infer a discount from pricing fields alone.
-   - Materials must include the astragals, latch guards, related repair hardware, and other miscellaneous materials actually supplied in the job data, followed by the exact Total Materials figure. Labor follows the standard labor-category list and exact Total Labor figure.
+   - Materials must include the astragals, latch guards, related repair hardware, and other miscellaneous materials actually supplied in the job data, with no Total Materials line. Labor follows the standard labor-category list and exact Total Labor figure.
    - NEVER write "see attached pictures", "please see the attached pictures", or any other reference to attached pictures/photos. The user will add picture references manually when desired.
 
-TOTALS: The proposal shows only two dollar figures, each as plain text on its own line directly beneath its section's bulleted list — nothing else. Example:
-Total Materials: $5,000.00
+TOTALS: The proposal shows only ONE dollar figure: the Total Labor line, as plain text on its own line directly beneath the Labor list — nothing else. Example:
 Total Labor: $1,280.00
+Never output a "Total Materials" line.
 Do NOT output a Subtotal, Tax, or grand Total line — Quotient calculates those from the totals entered into it separately.
 
 Use blank lines between sections.
@@ -5161,6 +5228,7 @@ Now generate the full proposal using this job data:
           quantities,
           custom,
           lineItems,
+          contacts: getContacts(),
         };
       }
 
@@ -5203,6 +5271,7 @@ Now generate the full proposal using this job data:
             );
             recalcLineItems(prefix);
           });
+          setContacts(snapshot.contacts);
           toggleMonitoring();
           onBmxSupplyChange();
           // A saved draft may carry an old hourly rate; the rate is fixed now.
@@ -5956,7 +6025,6 @@ ${phone} | ${email} | https://www.sandrumonitoring.com/`;
             "cam-site",
             "cam-addr",
             "cam-zip",
-            "cam-total",
             "cam-lhrs",
             "cam-lrate",
           ],
@@ -6191,13 +6259,12 @@ JOB TYPE:${val("bf-jobtype")}|DOORS:${val("bf-doors")}|EXISTING SYSTEM:${existin
 CABLING:${cabledDesc}
 SPECIAL NOTES:${val("bf-notes") || "none"}
 HARDWARE DELIVERY:${val("bf-delivery") === "sandru" ? "ships to Sandru" : "on site before Sandru arrives"}
-INTERNET:${val("bf-internet") === "tmobile" ? `Sandru-resold T-Mobile 5G at ${fmt(num("bf-5g-rate"))}/month, billed annually in advance; signal ${val("bf-5g-signal") === "yes" ? "checked on site and strong" : "not checked"}` : "customer provides hard-wired internet"}
+INTERNET:${val("bf-internet") === "bmx-cellular" ? "ButterflyMX cellular router" : val("bf-internet") === "tmobile" ? `Sandru-resold T-Mobile 5G at ${fmt(num("bf-5g-rate"))}/month, billed annually in advance; signal ${val("bf-5g-signal") === "yes" ? "checked on site and strong" : "not checked"}` : "customer provides hard-wired internet"}
 SMART DEADBOLTS:${num("bf-locks") > 0 ? numWord(num("bf-locks")) + " unit doors; SMART LOCK MODEL:" + (val("bf-lock-model") || "not given") : "none"}
 EXISTING EQUIPMENT STAYING + INTEGRATED:${val("bf-thirdparty") || "none"}
 SITE WALK:${v("bf-sitewalk")?.checked ? "not done" : "not flagged"}
 BUTTERFLYMX HARDWARE (${bmxSupply === "sandru" ? "Sandru-supplied, cost included in Total Materials" : "customer-provided vendor-direct, NOT in Total Materials"}):${bmx.map((i) => numWord(i.qty) + " " + i.label).join("; ") || "none"}
 SANDRU MATERIALS:${mats.map((i) => numWord(i.qty) + " " + i.label).join("; ") || "none"}
-TOTAL MATERIALS:${fmt(p.matsNet || p.m || 0)}
 TOTAL LABOR:${fmt(p.laborNet || p.laborGross || 0)}
 HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}`;
         } else if (prefix === "cam") {
@@ -6221,7 +6288,8 @@ HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}
             `GENERATE_PROPOSAL|TYPE:Camera System
 CLIENT:${val("cam-company")}|CONTACT:${val("cam-contact")}|CC:${val("cam-cc") || "none"}
 SITE:${val("cam-site")}|ADDRESS:${val("cam-addr")}, ${val("cam-zip")}
-TOTAL CAMERAS:${val("cam-total")}|CABLING:${val("cam-cabling")}
+JOB TYPE:${{ new: "new install", upgrade: "upgrade", "takeover-upgrade": "takeover + upgrade", takeover: "takeover only" }[val("cam-jobtype")] || "new install"}
+TOTAL CAMERAS:${val("cam-total") || "not given — do not state a count"}|CABLING:${val("cam-cabling")}
 CAMERA BREAKDOWN:${val("cam-breakdown") || "n/a — use total only"}
 RECORDING:${val("cam-recording")}|NVR SPEC:${val("cam-nvr") || "n/a"}
 HARDWARE SUPPLY:${val("cam-supply") === "customer" ? `customer supplies ${val("cam-cust-brand") || "their own"} hardware (labor only) — CUSTOMER-SUPPLIED HARDWARE:${val("cam-cust-items") || "not itemized"}` : "Sandru supplies"}
@@ -6231,7 +6299,6 @@ WHAT'S-INCLUDED NOTE (mounting, aiming, recorder & app setup):${v("cam-included"
 OUTDOOR CABLE RUNS:${v("cam-outdoor")?.checked ? "yes" : "no"}
 MONITORING:${monOn ? `YES — ${val("cam-mon-count")} cameras at ${fmt(num("cam-mon-rate"))}/camera/mo, ${val("cam-mon-disc") || 0}% disc, ${val("cam-mon-term")} months` : "No monitoring"}
 SPECIAL NOTES:${val("cam-notes") || "none"}
-TOTAL MATERIALS:${fmt(p.matsNet || p.m || 0)}
 TOTAL LABOR:${fmt(p.laborNet || p.laborGross || 0)}
 HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}
 ${monOn ? `MONTHLY MONITORING:${fmt(p.monMonthly || 0)}/mo + tax for ${val("cam-mon-term")} months` : ""}`;
@@ -6258,7 +6325,6 @@ SITE:${val("dk-site")}|ADDRESS:${val("dk-addr")}, ${val("dk-zip")}
 REASON:${val("dk-reason")}
 HARDWARE:${hwItems.join("; ") || "none"}
 SPECIAL NOTES:${val("dk-notes") || "none"}
-TOTAL MATERIALS:${fmt(p.matsNet || p.m || 0)}
 TOTAL LABOR:${fmt(p.laborNet || p.laborGross || 0)}
 HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}`;
         } else if (prefix === "dh") {
@@ -6284,7 +6350,6 @@ SITE:${val("dh-site")}|ADDRESS:${val("dh-addr")}, ${val("dh-zip")}
 SCOPE:${val("dh-scope")}
 HARDWARE:${hwItems.join("; ") || "none"}
 SPECIAL NOTES:${val("dh-notes") || "none"}
-TOTAL MATERIALS:${fmt(p.matsNet || p.m || 0)}
 TOTAL LABOR:${fmt(p.laborNet || p.laborGross || 0)}
 HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}`;
         } else if (prefix === "ast") {
@@ -6337,7 +6402,6 @@ RELATED ACCESS-CONTROL OR DOOR REPAIRS:${val("ast-repairs") || "none"}
 CABLING:${cabling}
 HARDWARE:${hardware.map((i) => numWord(i.qty) + " " + i.label).join("; ") || "none"}
 SPECIAL NOTES:${val("ast-notes") || "none"}
-TOTAL MATERIALS:${fmt(p.matsNet || p.m || 0)}
 TOTAL LABOR:${fmt(p.laborNet || p.laborGross || 0)}
 HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}`;
         } else if (prefix === "wifi") {
@@ -6363,7 +6427,6 @@ SITE:${val("wifi-site")}|ADDRESS:${val("wifi-addr")}, ${val("wifi-zip")}
 APs:${val("wifi-aps")}|CABLING:${val("wifi-cabling")}
 HARDWARE:${hwItems.join("; ") || "none"}
 SPECIAL NOTES:${val("wifi-notes") || "none"}
-TOTAL MATERIALS:${fmt(p.matsNet || p.m || 0)}
 TOTAL LABOR:${fmt(p.laborNet || p.laborGross || 0)}
 HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}`;
         } else if (prefix === "ax") {
@@ -6389,7 +6452,6 @@ SITE:${val("ax-site")}|ADDRESS:${val("ax-addr")}, ${val("ax-zip")}
 EXPANSION TYPE:${val("ax-type")}|DOORS ADDED:${val("ax-doors")}|CABLING:${val("ax-cabling")}
 HARDWARE:${hwItems.join("; ") || "none"}
 SPECIAL NOTES:${val("ax-notes") || "none"}
-TOTAL MATERIALS:${fmt(p.matsNet || p.m || 0)}
 TOTAL LABOR:${fmt(p.laborNet || p.laborGross || 0)}
 HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}`;
         } else if (prefix === "lm") {
@@ -6417,7 +6479,6 @@ EXISTING SYSTEM:${val("lm-existing") || "none"}|KEY FOBS:${val("lm-fobs") || "no
 TRANSFER TENANT DATABASE:${val("lm-dbtransfer")}|SUBSCRIPTION QUOTE #:${val("lm-subquote") || "not referenced"}
 HARDWARE:${hwItems.join("; ") || "none"}
 SPECIAL NOTES:${val("lm-notes") || "none"}
-TOTAL MATERIALS:${fmt(p.matsNet || p.m || 0)}
 TOTAL LABOR:${fmt(p.laborNet || p.laborGross || 0)}
 HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}`;
         } else if (prefix === "cu") {
@@ -6479,7 +6540,6 @@ JOB-SPECIFIC NOTES (rewrite in house voice):${lines("cu-notes").length ? "\n" + 
 STANDARD NOTES:${standardNotes.join("; ") || "none"}
 CUSTOMER TRAINING:${val("cu-training") === "yes" ? "yes — on their " + (val("cu-training-system") || (val("cu-system") ? "new " + val("cu-system") + " system" : "new system")) : "no"}
 LABOR CATEGORIES:${laborCats.join(", ") || "Installation"}
-TOTAL MATERIALS:${fmt(p.matsNet || p.m || 0)}
 TOTAL LABOR:${fmt(p.laborNet || p.laborGross || 0)}
 HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}`;
         }
@@ -6519,6 +6579,7 @@ HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}
           })
           .then((data) => {
             outText.value = data.text;
+            renderContactsOutput();
             renderQuotientSections(data.text);
             addProposalToHistory(prefix, data.text);
             scheduleAutosave();
@@ -6530,6 +6591,90 @@ HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}
             renderQuotientSections("");
           })
           .finally(() => setGenerating(prefix, false));
+      }
+
+      // ── CONTACTS ──────────────────────────────────────────────────
+      // Reference list shown above the output; never sent to the AI.
+      function addContactRow(contact = {}) {
+        const row = document.createElement("div");
+        row.className = "contact-row";
+        [
+          ["name", "Name"],
+          ["email", "Email"],
+          ["company", "Company"],
+        ].forEach(([key, label]) => {
+          const input = document.createElement("input");
+          input.type = key === "email" ? "email" : "text";
+          input.placeholder = label;
+          input.setAttribute("aria-label", "Contact " + label.toLowerCase());
+          input.dataset.contactField = key;
+          input.value = contact[key] || "";
+          input.addEventListener("input", renderContactsOutput);
+          row.appendChild(input);
+        });
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "rm-btn";
+        rm.setAttribute("aria-label", "Remove contact");
+        rm.textContent = "×";
+        rm.addEventListener("click", () => {
+          row.remove();
+          renderContactsOutput();
+          scheduleAutosave();
+        });
+        row.appendChild(rm);
+        v("contacts-list").appendChild(row);
+      }
+      window.addContactRow = addContactRow;
+
+      function getContacts() {
+        return Array.from(
+          document.querySelectorAll("#contacts-list .contact-row"),
+        )
+          .map((row) => {
+            const contact = {};
+            row.querySelectorAll("input").forEach((input) => {
+              contact[input.dataset.contactField] = input.value.trim();
+            });
+            return contact;
+          })
+          .filter((c) => c.name || c.email || c.company);
+      }
+
+      function setContacts(contacts) {
+        v("contacts-list").innerHTML = "";
+        (contacts && contacts.length ? contacts : [{}]).forEach((c) =>
+          addContactRow(c),
+        );
+        renderContactsOutput();
+      }
+
+      function renderContactsOutput() {
+        const box = v("contacts-output");
+        if (!box) return;
+        const contacts = getContacts();
+        box.innerHTML = "";
+        box.classList.toggle("hidden", !contacts.length);
+        if (!contacts.length) return;
+        const label = document.createElement("div");
+        label.className = "field-label";
+        label.textContent = "Contacts";
+        const table = document.createElement("table");
+        table.className = "contacts-table";
+        const head = table.createTHead().insertRow();
+        ["Name", "Email", "Company"].forEach((h) => {
+          const th = document.createElement("th");
+          th.textContent = h;
+          head.appendChild(th);
+        });
+        const body = table.createTBody();
+        contacts.forEach((c) => {
+          const tr = body.insertRow();
+          [c.name, c.email, c.company].forEach((value) => {
+            tr.insertCell().textContent = value || "—";
+          });
+        });
+        box.append(label, table);
       }
 
       function copyOutput() {
@@ -6675,6 +6820,7 @@ HOUSE SCOPE LINES (use verbatim):${scopeLinesFor(prefix).join(" || ") || "none"}
       // The default camera is pre-checked; give it its pricing row before any
       // saved draft is restored (restore rebuilds line items from the draft).
       if (v("cam-hw-0")?.checked) syncCheckboxLineItem(v("cam-hw-0"));
+      setContacts([]);
       PRICED_PREFIXES.forEach(calcPrice);
       syncConditionalFields();
       renderTemplates();
