@@ -1,13 +1,19 @@
 const { onRequest } = require("firebase-functions/v2/https");
-const { defineSecret } = require("firebase-functions/params");
+const { defineSecret, defineString } = require("firebase-functions/params");
 const admin = require("firebase-admin");
 
 admin.initializeApp();
 
 const ANTHROPIC_API_KEY = defineSecret("ANTHROPIC_API_KEY");
-const ALLOWED_DOMAIN = "sandrutech.com";
+// Google Workspace domain whose accounts may use the tool. Set it in
+// functions/.env (see functions/.env.example); it is not a secret.
+const ALLOWED_DOMAIN = defineString("ALLOWED_DOMAIN", {
+  description: "Email domain allowed to sign in, e.g. example.com",
+});
 
-async function verifySandruUser(req, res) {
+// Verifies the Firebase ID token and the email domain. Sends the error
+// response itself and returns null when the caller is not allowed.
+async function verifyAllowedUser(req, res) {
   const authHeader = req.headers.authorization || "";
   const match = authHeader.match(/^Bearer (.+)$/);
   if (!match) {
@@ -23,9 +29,11 @@ async function verifySandruUser(req, res) {
     return null;
   }
 
+  // An unset domain must deny everyone, never allow everyone.
+  const domain = String(ALLOWED_DOMAIN.value() || "").trim().toLowerCase();
   const email = decoded.email || "";
-  if (!decoded.email_verified || !email.toLowerCase().endsWith("@" + ALLOWED_DOMAIN)) {
-    res.status(403).json({ error: "Access restricted to @" + ALLOWED_DOMAIN + " accounts." });
+  if (!domain || !decoded.email_verified || !email.toLowerCase().endsWith("@" + domain)) {
+    res.status(403).json({ error: "Access restricted to @" + (domain || "(unset)") + " accounts." });
     return null;
   }
   return decoded;
@@ -38,26 +46,8 @@ exports.generateProposal = onRequest(
       return res.status(405).json({ error: "Method not allowed" });
     }
 
-    // ── Verify the Firebase ID token sent from the signed-in page ──
-    const authHeader = req.headers.authorization || "";
-    const match = authHeader.match(/^Bearer (.+)$/);
-    if (!match) {
-      return res.status(401).json({ error: "Missing auth token. Please sign in." });
-    }
+    if (!await verifyAllowedUser(req, res)) return;
 
-    let decoded;
-    try {
-      decoded = await admin.auth().verifyIdToken(match[1]);
-    } catch (err) {
-      return res.status(401).json({ error: "Invalid or expired sign-in. Please sign in again." });
-    }
-
-    const email = decoded.email || "";
-    if (!decoded.email_verified || !email.toLowerCase().endsWith("@" + ALLOWED_DOMAIN)) {
-      return res.status(403).json({ error: "Access restricted to @" + ALLOWED_DOMAIN + " accounts." });
-    }
-
-    // ── Existing proposal generation logic ──
     const { prompt } = req.body || {};
     if (!prompt) {
       return res.status(400).json({ error: "Missing 'prompt' in request body" });
@@ -119,7 +109,7 @@ exports.extractProposalData = onRequest(
     if (req.method !== "POST") {
       return res.status(405).json({ error: "Method not allowed" });
     }
-    if (!await verifySandruUser(req, res)) return;
+    if (!await verifyAllowedUser(req, res)) return;
 
     const { sourceText, formSchema } = req.body || {};
     if (typeof sourceText !== "string" || sourceText.trim().length < 20) {
@@ -204,8 +194,8 @@ exports.extractProposalData = onRequest(
         body: JSON.stringify({
           // Sonnet 5 - near-Opus accuracy on structured extraction, and faster,
           // which matters because AI Fill is synchronous (the user waits on it).
-          // Only two people use this tool, so the gap between tiers is a few dollars
-          // a month; a silently mis-mapped quantity or price costs far more.
+          // This is a low-volume internal tool, so the cost gap between tiers is
+          // small; a silently mis-mapped quantity or price costs far more.
           // Proposal prose uses Opus 5.5 in generateProposal above. Do not move
           // this to Sonnet 5.5 by swapping the string: it rejects the forced
           // tool_choice below with a 400.

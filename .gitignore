@@ -1,7 +1,11 @@
-﻿node_modules/
+node_modules/
 .firebase/
 *.log
 .env
+
+# Deployment identifiers: copy the .example files and fill in your own
+.firebaserc
+public/firebase-config.js
 
 # Downloaded Quotient proposals contain customer names, addresses and prices
 corpus/

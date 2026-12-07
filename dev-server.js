@@ -1,12 +1,13 @@
-// Local dev server: serves public/ and proxies /api/* to the live Firebase backend.
-// Usage: node dev-server.js [port]   (default 8123)
+// Local dev server: serves public/ and proxies /api/* to a deployed Firebase backend.
+// Usage: LIVE_ORIGIN=https://<your-project>.web.app node dev-server.js [port]   (default 8123)
+// LIVE_ORIGIN is only needed for real API calls; the ?testfill= modes answer locally.
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
 const PORT = Number(process.argv[2]) || 8123;
 const PUBLIC_DIR = path.join(__dirname, "public");
-const LIVE_ORIGIN = "https://sandru-proposal-generator.web.app";
+const LIVE_ORIGIN = (process.env.LIVE_ORIGIN || "").replace(/\/+$/, "");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -42,9 +43,9 @@ const TEST_FILL_SCRIPT = `
       if (typeof switchType === "function") switchType("astragal");
       setVal("ast-company", "Test Property Management");
       setVal("ast-contact", "Jane Doe");
-      setVal("ast-site", "Fremont Crossing");
-      setVal("ast-addr", "123 Fremont Ave N");
-      setVal("ast-zip", "Seattle, WA 98109");
+      setVal("ast-site", "Pine Street Lofts");
+      setVal("ast-addr", "123 Pine St");
+      setVal("ast-zip", "Springfield, IL 62701");
       check("ast-hw-0"); setQty("ast-hw-0", 3);
       check("ast-hw-1"); setQty("ast-hw-1", 2);
       setVal("ast-inswing", 1);
@@ -52,7 +53,7 @@ const TEST_FILL_SCRIPT = `
       setVal("ast-doors", "Office Door (In-Swing)\\nCommercial Lobby to Stairs (Outswing)\\nGarage Shop (Outswing)");
       setVal("ast-notes", "Bulk quantity discount applied to materials and labor.");
       setVal("ast-lhrs", 12);
-      setVal("ast-lrate", 160);
+      setVal("ast-lrate", 125);
       setTimeout(function () {
         document.querySelectorAll("#ast-lineitems input[type=number]").forEach(function (inp) {
           if (!inp.value || Number(inp.value) === 0) { inp.value = 500; fire(inp, "input"); fire(inp, "change"); }
@@ -69,7 +70,7 @@ const TEST_FILL_SCRIPT = `
     setVal("bf-contact", "Jane Doe");
     setVal("bf-site", "Cedar Ridge Apartments");
     setVal("bf-addr", "1234 Main St");
-    setVal("bf-zip", "Bellevue, WA 98004");
+    setVal("bf-zip", "Springfield, IL 62701");
     setVal("bf-jobtype", "replacement");
     setVal("bf-doors", 1);
     setVal("bf-existing", "Doorking");
@@ -79,7 +80,7 @@ const TEST_FILL_SCRIPT = `
     check("bf-mat-0"); // Black PVC Board
     check("bf-mat-9"); // Cabling & supports
     setVal("bf-lhrs", 8);
-    setVal("bf-lrate", 160);
+    setVal("bf-lrate", 125);
     // Give any checkbox-created pricing line items a price
     setTimeout(function () {
       document.querySelectorAll("#bf-lineitems input[type=number]").forEach(function (inp) {
@@ -141,7 +142,7 @@ const server = http.createServer(async (req, res) => {
 *Job Site*
 Cedar Ridge Apartments
 1234 Main St
-Bellevue, WA 98004
+Springfield, IL 62701
 
 *Scope of Work*
 * Remove the existing DoorKing call box.
@@ -155,10 +156,10 @@ Bellevue, WA 98004
 
 *Labor*
 * Installation and programming labor
-Total Labor: $1,280.00
+Total Labor: $1,000.00
 
 *Terms and Conditions*
-* Standard Sandru Technologies terms apply.` };
+* Standard Northwind Technologies terms apply.` };
         lastGeneration = { time: new Date().toISOString(), status: 200, prompt, response: responseJson };
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(JSON.stringify(responseJson));
@@ -197,6 +198,11 @@ Total Labor: $1,280.00
         };
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(JSON.stringify(responseJson));
+        return;
+      }
+      if (!LIVE_ORIGIN) {
+        res.writeHead(502, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: "Set LIVE_ORIGIN to your deployed site to proxy real API calls." }));
         return;
       }
       const headers = { "Content-Type": req.headers["content-type"] || "application/json" };
@@ -244,4 +250,4 @@ Total Labor: $1,280.00
   });
 });
 
-server.listen(PORT, () => console.log(`Dev server: http://localhost:${PORT}  (API → ${LIVE_ORIGIN})`));
+server.listen(PORT, () => console.log(`Dev server: http://localhost:${PORT}  (API → ${LIVE_ORIGIN || "not set; test modes only"})`));
