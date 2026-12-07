@@ -7,12 +7,12 @@ const assert = require("node:assert/strict");
 
 // Token string -> what verifyIdToken resolves with. Unknown tokens reject.
 const TOKENS = {
-  "good-token": { email: "tech@example.com", email_verified: true },
-  "mixed-case-token": { email: "Tech@Example.COM", email_verified: true },
-  "unverified-token": { email: "tech@example.com", email_verified: false },
+  "good-token": { email: "tech@northwind.example", email_verified: true },
+  "mixed-case-token": { email: "Tech@Northwind.EXAMPLE", email_verified: true },
+  "unverified-token": { email: "tech@northwind.example", email_verified: false },
   "outsider-token": { email: "someone@example.org", email_verified: true },
   // Ends with the allowed domain as text but is a different domain.
-  "lookalike-token": { email: "someone@notexample.com", email_verified: true },
+  "lookalike-token": { email: "someone@notnorthwind.example", email_verified: true },
 };
 
 const fakeAdmin = {
@@ -32,7 +32,7 @@ require.cache[require.resolve("firebase-admin")] = {
 };
 
 process.env.ANTHROPIC_API_KEY = "test-placeholder-not-a-key";
-process.env.ALLOWED_DOMAIN = "example.com";
+process.env.ALLOWED_DOMAIN = "northwind.example";
 const { generateProposal, extractProposalData } = require("../index.js");
 
 // Counts upstream model calls so a test can prove a rejected caller never reaches the paid API.
@@ -112,7 +112,7 @@ for (const [name, fn, body] of [
       assert.equal(out.status, 403);
       assert.equal(upstreamCalls, 0);
     } finally {
-      process.env.ALLOWED_DOMAIN = "example.com";
+      process.env.ALLOWED_DOMAIN = "northwind.example";
     }
   });
 

@@ -50,7 +50,7 @@ const TEST_FILL_SCRIPT = `
       check("ast-hw-1"); setQty("ast-hw-1", 2);
       setVal("ast-inswing", 1);
       setVal("ast-outswing", 2);
-      setVal("ast-doors", "Office Door (In-Swing)\\nCommercial Lobby to Stairs (Outswing)\\nGarage Shop (Outswing)");
+      setVal("ast-doors", "Front Entry (In-Swing)\\nSide Entry (Outswing)\\nStorage Room (Outswing)");
       setVal("ast-notes", "Bulk quantity discount applied to materials and labor.");
       setVal("ast-lhrs", 12);
       setVal("ast-lrate", 125);

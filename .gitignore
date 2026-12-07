@@ -7,8 +7,6 @@ node_modules/
 .firebaserc
 public/firebase-config.js
 
-# Downloaded Quotient proposals contain customer names, addresses and prices
+# Real proposal exports and drafts never belong in the repo
 corpus/
-
-# Proposal drafts contain client names, contacts and addresses
 proposals/
